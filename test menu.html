@@ -1,514 +1,1110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Arab Ino Restaurant - PAM Premium</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAM Lawns & Banquet | Luxury Wedding Lawn & AC Banquet Hall</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F9FBFC',
+                        sand: '#EFF4F6',
+                        espresso: '#122932',
+                        muted: '#4A636E',
+                        gold: {
+                            DEFAULT: '#B8860B',
+                            light: '#D4AF37',
+                            soft: '#EBF3F5'
+                        },
+                        /* Exact Deep Petrol Teal from your PAM Logo */
+                        brand: {
+                            DEFAULT: '#1A4352',
+                            dark: '#112D38',
+                            light: '#275E72',
+                            tint: '#E6EFF2'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
-
-        :root {
-            /* Branding Colors */
-            --brand-gold: #C5A059; 
-            --brand-gold-dark: #9e7f43;
-            --brand-black: #1a1a1a;
-            --brand-dark-gray: #333333;
-            --bg-cream: #fdfbf7;
-        }
-
         body {
-            font-family: 'Lato', sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--brand-dark-gray);
-            /* Safe area padding for iPhone Home bar */
-            padding-bottom: env(safe-area-inset-bottom, 40px); 
-            -webkit-tap-highlight-color: transparent;
+            background-color: #F9FBFC;
+            color: #122932;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
         }
-
-        .font-serif { font-family: 'Playfair Display', serif; }
-
-        /* Hide Scrollbar but allow scrolling */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* Category Buttons */
-        .category-btn {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: 'Playfair Display', serif;
-            letter-spacing: 0.5px;
-            border: 1px solid #e5e7eb;
-            background: white;
-        }
-        .category-btn.active {
-            background: linear-gradient(135deg, var(--brand-black) 0%, #333 100%);
-            color: var(--brand-gold);
-            border-color: var(--brand-black);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Food Type Icons (Veg/Non-Veg) Standardized */
-        .veg-icon-box {
-            border: 1px solid #16a34a;
-            padding: 2px;
-            width: 14px; height: 14px;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 2px;
-        }
-        .veg-dot { width: 6px; height: 6px; background-color: #16a34a; border-radius: 50%; }
-
-        .nonveg-icon-box {
-            border: 1px solid #dc2626;
-            padding: 2px;
-            width: 14px; height: 14px;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 2px;
-        }
-        .nonveg-dot { width: 6px; height: 6px; background-color: #dc2626; border-radius: 50%; }
-
-        .egg-icon-box {
-            border: 1px solid #ca8a04;
-            padding: 2px;
-            width: 14px; height: 14px;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 2px;
-        }
-        .egg-dot { width: 6px; height: 6px; background-color: #ca8a04; border-radius: 50%; }
-
-
-        /* Card Styling */
-        .menu-card {
-            background: white;
-            border: 1px solid rgba(0,0,0,0.03);
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            border-radius: 16px;
-        }
-        .menu-card:active {
-            transform: scale(0.98);
-            background-color: #fafafa;
-        }
-
-        .kcal-badge {
-            font-size: 0.65rem;
-            background-color: #fff7ed;
-            color: #c2410c;
-            padding: 2px 8px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            margin-top: 6px;
-            font-weight: 600;
-            border: 1px solid #ffedd5;
-        }
-        
-        /* Fade Animation for menu items */
-        .fade-in {
-            animation: fadeIn 0.4s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Gold Gradient Text */
-        .text-gold-gradient {
-            background: linear-gradient(to right, #C5A059, #e6d3a3, #C5A059);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% auto;
-            animation: shine 3s linear infinite;
-        }
-        @keyframes shine {
-            to { background-position: 200% center; }
+        /* Clean Range Slider Styling matching PAM Teal */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #1A4352;
+            border: 3px solid #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(26, 67, 82, 0.35);
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="antialiased selection:bg-brand selection:text-white">
 
-    <!-- Premium Compact Header -->
-    <header class="bg-gradient-to-br from-gray-900 via-[#1a1a1a] to-gray-800 text-white pt-5 pb-5 rounded-b-[2rem] shadow-2xl relative z-30 flex-shrink-0 border-b border-[#333]">
-        <div class="px-6 text-center">
-            <div class="inline-block border-b border-[#C5A059] pb-0.5 mb-1.5 opacity-90">
-                <p class="text-[9px] tracking-[0.3em] uppercase text-[#C5A059] font-bold">PAM Premium Hotel</p>
-            </div>
-            <h1 class="text-3xl font-bold font-serif text-white tracking-wide mb-0.5 text-gold-gradient">Arab Ino</h1>
-            <p class="text-[11px] text-gray-400 italic font-serif tracking-wide">Fine Dining Restaurant</p>
-        </div>
-        
-        <!-- Search Bar with Clear Button -->
-        <div class="px-5 mt-4">
-            <div class="relative group">
-                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <i class="fas fa-search text-gray-400 text-sm group-focus-within:text-[#C5A059] transition-colors"></i>
-                </span>
-                <input type="text" id="searchInput" placeholder="Find your favorite dish..." 
-                    class="w-full pl-10 pr-10 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#C5A059] focus:bg-white/15 text-sm transition-all shadow-inner">
-                
-                <!-- Clear Button (Hidden by default) -->
-                <button id="clearSearch" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white hidden transition-colors">
-                    <i class="fas fa-times-circle text-sm"></i>
+    <!-- MINIMALIST SINGLE-ROW HEADER WITH CUSTOM VECTOR PAM LOGO -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-24 flex items-center justify-between">
+            <!-- Official PAM Lawns & Banquet Vector Logo -->
+            <a href="#" class="flex items-center group focus:outline-none" aria-label="PAM Lawns & Banquet Home">
+                <svg viewBox="0 0 360 220" class="h-16 sm:h-20 w-auto text-brand transition-transform duration-300 group-hover:scale-[1.02]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Palm Frond Rising Behind the 'A' -->
+                    <g fill="currentColor">
+                        <!-- Left Vertical Palm Blades -->
+                        <path d="M126 124 C115 95, 113 66, 120 42 C126 65, 129 92, 132 120 Z"/>
+                        <path d="M133 115 C129 82, 134 52, 147 28 C148 54, 144 82, 139 112 Z"/>
+                        <!-- Central Curved Arching Stem -->
+                        <path d="M156 86 C182 62, 224 46, 272 52 C226 53, 187 68, 161 90 Z"/>
+                        <!-- Upper Sweeping Frond Blades -->
+                        <path d="M150 88 C154 58, 169 32, 192 14 C180 39, 168 62, 158 88 Z"/>
+                        <path d="M163 82 C176 54, 199 30, 228 16 C208 37, 187 58, 171 82 Z"/>
+                        <path d="M177 75 C198 52, 228 36, 262 28 C234 43, 206 58, 184 76 Z"/>
+                        <path d="M193 67 C219 50, 250 40, 282 38 C254 48, 225 57, 199 69 Z"/>
+                        <path d="M210 61 C238 51, 268 48, 296 52 C268 56, 240 59, 214 64 Z"/>
+                        <!-- Lower Right Drooping Frond Blades -->
+                        <path d="M169 84 C194 74, 222 74, 246 82 C221 82, 195 82, 172 88 Z"/>
+                        <path d="M204 66 C234 65, 265 70, 290 79 C263 78, 234 74, 207 70 Z"/>
+                    </g>
+
+                    <!-- Custom Rounded Geometric 'PAM' Wordmark -->
+                    <g stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Letter P -->
+                        <path d="M44 140 L44 108"/>
+                        <path d="M44 82 L82 82 C98 82, 108 91, 108 103 C108 115, 98 122, 82 122 L44 122"/>
+                        <!-- Letter A (Apexless / Stylized Peak) -->
+                        <path d="M126 140 L154 88"/>
+                        <path d="M163 88 L194 140"/>
+                        <!-- Letter M -->
+                        <path d="M226 140 L226 85 L260 118 L294 85 L294 140"/>
+                    </g>
+
+                    <!-- Tapered Horizontal Divider with 4-Point Star -->
+                    <g fill="currentColor">
+                        <polygon points="40,165 162,163 162,167"/>
+                        <path d="M170 158 L173 163 L178 165 L173 167 L170 172 L167 167 L162 165 L167 163 Z"/>
+                        <polygon points="300,165 178,163 178,167"/>
+                    </g>
+
+                    <!-- Serif Subtitle: LAWNS & BANQUET -->
+                    <text x="170" y="198" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="25" letter-spacing="3.5">
+                        LAWNS &amp; BANQUET
+                    </text>
+                </svg>
+                <span id="brand-name" class="sr-only">Pam Lawns and Banquet</span>
+            </a>
+
+            <!-- Clean Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-muted">
+                <a href="#spaces" class="hover:text-brand transition">Venues</a>
+                <a href="#planner" class="hover:text-brand transition">Capacity & Floor Plan</a>
+                <a href="#packages" class="hover:text-brand transition">Package Builder</a>
+                <a href="#gallery" class="hover:text-brand transition">Gallery</a>
+                <a href="#contact" class="hover:text-brand transition">Location & Booking</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition shadow-sm">
+                    Check Dates
+                </a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-espresso" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
                 </button>
+            </div>
+        </div>
+
+        <!-- Clean Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-6 space-y-4">
+            <div class="flex flex-col space-y-3 text-base font-medium text-espresso">
+                <a href="#spaces" onclick="toggleMobileMenu()">Venues & Capacities</a>
+                <a href="#planner" onclick="toggleMobileMenu()">Capacity & Floor Plan</a>
+                <a href="#packages" onclick="toggleMobileMenu()">Custom Package Builder</a>
+                <a href="#amenities" onclick="toggleMobileMenu()">Facilities & Amenities</a>
+                <a href="#gallery" onclick="toggleMobileMenu()">Photo Gallery</a>
+                <a href="#contact" onclick="toggleMobileMenu()">Location & Inquiry</a>
             </div>
         </div>
     </header>
 
-    <!-- Category Navigation (Sticky) -->
-    <nav class="sticky top-0 z-40 bg-[#fdfbf7]/95 backdrop-blur-md pt-3 pb-3 border-b border-gray-100 shadow-sm">
-        <div class="flex overflow-x-auto gap-2 px-4 no-scrollbar items-center" id="categoryNav">
-            <!-- Categories Injected Here -->
+    <!-- SPACIOUS HERO SECTION (ZERO OVERLAPPING CARDS) -->
+    <section class="py-16 sm:py-24 px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Left Text Column -->
+            <div class="lg:col-span-6 space-y-7">
+                <p id="hero-location-tag" class="text-xs font-bold uppercase tracking-[0.25em] text-brand">
+                    Grand Party Plot & Pillarless AC Banquet
+                </p>
+
+                <h1 class="font-serif text-4xl sm:text-6xl font-bold text-espresso leading-[1.08]">
+                    Celebrate Life’s Grandest Moments in <span class="italic font-normal text-brand">Timeless Style</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-muted leading-relaxed">
+                    Welcome to <strong class="text-espresso font-semibold" id="hero-venue-inline">Pam Lawns and Banquet</strong>—featuring sprawling lush green lawns and a luxury air-conditioned banquet hall designed for weddings, receptions, and unforgettable family milestones.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="#contact" class="px-8 py-4 rounded-full bg-brand text-white font-semibold text-sm text-center hover:bg-brand-dark transition shadow-md">
+                        Check Date Availability
+                    </a>
+                    <a href="#spaces" class="px-8 py-4 rounded-full border border-slate-300 text-espresso font-semibold text-sm text-center hover:bg-sand transition">
+                        Explore Our Spaces
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Unobstructed Hero Photo -->
+            <div class="lg:col-span-6">
+                <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85" 
+                         alt="Pam Lawns and Banquet Evening View" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/1200x900/1A4352/FFFFFF?text=PAM+Lawns+%26+Banquet'">
+                </div>
+            </div>
         </div>
-    </nav>
 
-    <!-- Menu List Container -->
-    <main id="menuContainer" class="px-4 py-5 space-y-5 max-w-md mx-auto flex-grow">
-        <!-- Menu Items Injected Here -->
-    </main>
+        <!-- Clean Dedicated Key Figures Strip Below Hero -->
+        <div class="mt-16 pt-12 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-brand" id="stat-lawn-cap">2,500+</p>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">Party Lawn Capacity</p>
+            </div>
+            <div>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-brand" id="stat-hall-cap">800+</p>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">AC Banquet Capacity</p>
+            </div>
+            <div>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-brand">400+ Cars</p>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">Private Valet Parking</p>
+            </div>
+            <div>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-brand">6 Suites</p>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">Bridal & Family Rooms</p>
+            </div>
+        </div>
+    </section>
 
-    <!-- Footer Space (For aesthetics) -->
-    <div class="py-6 text-center opacity-60">
-        <i class="fas fa-crown text-[#C5A059] text-xs mb-2 block"></i>
-        <p class="text-[10px] text-gray-400 uppercase tracking-[0.2em] font-serif">Taste of Luxury</p>
-    </div>
+    <!-- VENUES & SPACES (CLEAN EDITORIAL ROWS, ZERO OVERLAY TEXT) -->
+    <section id="spaces" class="py-20 sm:py-28 px-6 lg:px-10 bg-sand border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-16">
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Our Venues</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                    Three Distinct Ways to Host Your Celebration
+                </h2>
+            </div>
 
-    <script>
-        // --- DATA CONFIGURATION ---
-        const categories = [
-            { id: 'all', name: 'All Menu' },
-            { id: 'breakfast', name: 'Breakfast' },
-            { id: 'sandwiches', name: 'Sandwiches & Burgers' },
-            { id: 'starters', name: 'Starters' },
-            { id: 'soup', name: 'Soup & Salad' },
-            { id: 'main-indian', name: 'Indian Mains' },
-            { id: 'main-intl', name: 'Global Mains' },
-            { id: 'rice-bread', name: 'Rice & Breads' },
-            { id: 'dessert', name: 'Desserts' },
-            { id: 'beverages', name: 'Beverages' },
-            { id: 'midnight', name: 'Midnight Meal' }
-        ];
-
-        // Extracted Data (Fixed Grammar & Typos)
-        const menuData = [
-            // === BREAKFAST ===
-            { category: 'breakfast', name: "Cereals with Milk", desc: "Choice of Corn Flakes, Choco Flakes, or Muesli. Served with hot or cold milk", price: 225, kcal: 214, type: 'veg' },
-            { category: 'breakfast', name: "Toast Butter & Preserves", desc: "2 slices of toasted bread served with butter and marmalade", price: 225, kcal: 234, type: 'veg' },
-            { category: 'breakfast', name: "Egg White Scrambled", desc: "4 Egg Whites. Accompanied by a slice of bread and butter", price: 325, kcal: 218, type: 'egg' },
-            { category: 'breakfast', name: "Egg White Omelette", desc: "4 Egg Whites. Masala or Plain, served with grilled tomato", price: 325, kcal: 123, type: 'egg' },
-            { category: 'breakfast', name: "Omelette (2 Eggs)", desc: "Masala, Plain, Cheese, or Mushroom. Served with grilled tomato", price: 275, kcal: 197, type: 'egg' },
-            { category: 'breakfast', name: "Bread Omelette", desc: "Bread coated with masala or plain omelette, served with grilled tomato", price: 275, kcal: 317, type: 'egg' },
-            { category: 'breakfast', name: "Fried Egg", desc: "Sunny side up or Over Easy. Accompanied by 2 slices of toast", price: 275, kcal: 289, type: 'egg' },
-            { category: 'breakfast', name: "Puri with Bhaji", desc: "Homestyle potato and green pea curry served with 3 puris", price: 275, kcal: 1055, type: 'veg' },
-            { category: 'breakfast', name: "Chole Bhature", desc: "Delhi-style chickpea curry served with 2 bhaturas", price: 275, kcal: 1295, type: 'veg' },
-            { category: 'breakfast', name: "Stuffed Tawa Paratha", desc: "Choice of Potato, Paneer, or Cauliflower. Served with yogurt and pickle", price: 275, kcal: 574, type: 'veg' },
-            { category: 'breakfast', name: "Dosa", desc: "Masala, Plain, Mysore, or Ghee. Served with Sambhar & Chutney", price: 275, kcal: 458, type: 'veg' },
-            { category: 'breakfast', name: "Uttapam", desc: "Plain or Masala, served with Sambhar & Chutney", price: 225, kcal: 317, type: 'veg' },
-            { category: 'breakfast', name: "Idli", desc: "Steamed rice dumplings, served with Sambhar & Chutney", price: 265, kcal: 265, type: 'veg' },
-            { category: 'breakfast', name: "Upma", desc: "Tomato, Vegetable, or Dry Fruit. Served with chutney", price: 275, kcal: 275, type: 'veg' },
-            { category: 'breakfast', name: "Poha", desc: "Flattened rice tempered with mustard seeds and curry leaves", price: 275, kcal: 578, type: 'veg' },
-            { category: 'breakfast', name: "Continental Breakfast", desc: "Juice/Shake, 2 Eggs, Grilled Tomato, Toast, Preserves", price: 375, kcal: 790, type: 'egg' },
-            { category: 'breakfast', name: "South Indian Breakfast", desc: "Juice/Lassi, 2 Idli, 1 Vada, 1 Uttapam, Sambhar, Chutney", price: 375, kcal: 902, type: 'veg' },
-            { category: 'breakfast', name: "North Indian Breakfast", desc: "Juice/Lassi, 2 Puri Bhaji, Poha, 1 Aloo Paratha, Curd", price: 375, kcal: 1104, type: 'veg' },
-
-            // === SANDWICHES & BURGERS ===
-            { category: 'sandwiches', name: "Classic Sandwich Veg", desc: "Coleslaw, Chutney, or Veg. Served with french fries", price: 275, kcal: 795, type: 'veg' },
-            { category: 'sandwiches', name: "Classic Sandwich Veg Grilled", desc: "Grilled veg sandwich served with french fries and ketchup", price: 275, kcal: 795, type: 'veg' },
-            { category: 'sandwiches', name: "PAM Premium Club House Veg", desc: "Double layer with lettuce, cheese & veg. Served with fries", price: 375, kcal: 1086, type: 'veg' },
-            { category: 'sandwiches', name: "Kolkata Kathi Roll Veg/Paneer", desc: "Roomali roti stuffed with paneer, vegetables & tandoori spices", price: 325, kcal: 694, type: 'veg' },
-            { category: 'sandwiches', name: "Veg Burger", desc: "Veg patty burger served with french fries", price: 325, kcal: 507, type: 'veg' },
-            { category: 'sandwiches', name: "Chicken Kasundi Sandwich", desc: "Stuffed with chicken in mustard sauce, served with french fries", price: 375, kcal: 665, type: 'non-veg' },
-            { category: 'sandwiches', name: "Classic Sandwich Non-Veg Grilled", desc: "Chicken or Egg stuffing. Served with french fries", price: 375, kcal: 795, type: 'non-veg' },
-            { category: 'sandwiches', name: "Chicken Burger", desc: "Chicken patty burger served with french fries", price: 375, kcal: 607, type: 'non-veg' },
-            { category: 'sandwiches', name: "Kolkata Kathi Roll Non-Veg", desc: "Roomali roti stuffed with tandoori chicken", price: 375, kcal: 686, type: 'non-veg' },
-            { category: 'sandwiches', name: "Club House Non-Veg", desc: "Triple layer with egg, chicken coleslaw. Served with fries", price: 475, kcal: 911, type: 'non-veg' },
-
-            // === STARTERS ===
-            { category: 'starters', name: "French Fries", desc: "Classic, Plain, or Peri Peri. Served with dip", price: 225, kcal: 1164, type: 'veg' },
-            { category: 'starters', name: "Pakora", desc: "Onion, Potato, or Mix Veg. Served with mint chutney", price: 275, kcal: 943, type: 'veg' },
-            { category: 'starters', name: "Vegetable Cutlets", desc: "Minced vegetable patties, crumbed and deep fried", price: 275, kcal: 701, type: 'veg' },
-            { category: 'starters', name: "Jalapeno Cheese Ball", desc: "Deep fried cheese balls stuffed with jalapeno", price: 325, kcal: 1244, type: 'veg' },
-            { category: 'starters', name: "Cheese & 3 Peppers on Toast", desc: "Cheese chilli toast topped with bell peppers", price: 325, kcal: 782, type: 'veg' },
-            { category: 'starters', name: "Veg Spring Rolls", desc: "Vegetable stuffed rolls served with hot garlic sauce", price: 325, kcal: 251, type: 'veg' },
-            { category: 'starters', name: "Honey Yogurt Ke Kebab", desc: "Awadhi style yogurt patty. Served with mint chutney", price: 375, kcal: 800, type: 'veg' },
-            { category: 'starters', name: "Paneer Angara/Tikka", desc: "Marinated cottage cheese, chargrilled", price: 425, kcal: 535, type: 'veg' },
-            { category: 'starters', name: "Vegetable Kebab Platter", desc: "Assortment of Paneer tikka, Veg seekh, Tandoori aloo, Mushroom", price: 575, kcal: 1072, type: 'veg' },
-            { category: 'starters', name: "Honey Chilli Potatoes", desc: "Crispy potatoes tossed in sweet and spicy sauce", price: 225, kcal: null, type: 'veg' },
-            { category: 'starters', name: "Schezwan Crispy Veg", desc: "Crispy fried vegetables tossed with green chillies", price: 225, kcal: 673, type: 'veg' },
-            // Non Veg Starters
-            { category: 'starters', name: "Chicken Nuggets", desc: "Breaded chicken bites, deep fried", price: 425, kcal: 607, type: 'non-veg' },
-            { category: 'starters', name: "Fish N Chips", desc: "Marinated fish fillet coated with crumbs & fried", price: 425, kcal: 907, type: 'non-veg' },
-            { category: 'starters', name: "Bhatti Da Murgh (Half)", desc: "Chargrilled chicken (leg & breast) with chutney", price: 350, kcal: 1306, type: 'non-veg' },
-            { category: 'starters', name: "Murgh Malai Tikka", desc: "Chicken marinated in yogurt, cardamom, and shahi jeera", price: 425, kcal: 723, type: 'non-veg' },
-            { category: 'starters', name: "Bharwan Tangdi Kebab", desc: "Chicken legs stuffed with cheese & yogurt", price: 475, kcal: 599, type: 'non-veg' },
-            { category: 'starters', name: "Gosht Ronake Seekh Kebab", desc: "Minced mutton marinated and chargrilled", price: 475, kcal: 465, type: 'non-veg' },
-            { category: 'starters', name: "Tandoori Prawns", desc: "Prawns marinated with carom seeds (ajwain) & yogurt", price: 600, kcal: 600, type: 'non-veg' },
-            { category: 'starters', name: "Fish Finger", desc: "Crispy fried fish fingers with tartar sauce", price: 350, kcal: 582, type: 'non-veg' },
-            { category: 'starters', name: "Golden Fried Prawns", desc: "Batter fried prawns served with tartar sauce", price: 600, kcal: 572, type: 'non-veg' },
-
-            // === SOUP & SALAD ===
-            { category: 'soup', name: "Fresh Green Garden Salad", desc: "Sliced fresh greens served on a bed of lettuce", price: 225, kcal: 49, type: 'veg' },
-            { category: 'soup', name: "Fresh Farm Greek Salad", desc: "Crispy veggies, garlic vinaigrette, feta crumble", price: 225, kcal: 105, type: 'veg' },
-            { category: 'soup', name: "Healthy Protein 3 Bean Salad", desc: "Bean sprouts tossed in choice of dressing", price: 225, kcal: 356, type: 'veg' },
-            { category: 'soup', name: "Chicken Smoked Salad", desc: "Smoked chicken tossed with bell peppers", price: 300, kcal: 301, type: 'non-veg' },
-            { category: 'soup', name: "Classic Caesar Salad", desc: "Lettuce, croutons, parmesan, olive oil", price: 250, kcal: 476, type: 'veg' },
-            { category: 'soup', name: "Cream of Tomato Basil Soup", desc: "Creamy soup of plum tomatoes with croutons", price: 225, kcal: 147, type: 'veg' },
-            { category: 'soup', name: "Cream of Broccoli/Almond", desc: "Rich creamy soup with vegetable stock", price: 250, kcal: 291, type: 'veg' },
-            { category: 'soup', name: "Minestrone Soup", desc: "Tomato base Italian soup with macaroni", price: 225, kcal: 175, type: 'veg' },
-            { category: 'soup', name: "Veg Lemon Coriander Soup", desc: "Refreshing soup with coriander and lemon", price: 225, kcal: 90, type: 'veg' },
-            { category: 'soup', name: "Veg Manchow Soup", desc: "Indo-Chinese spicy soup topped with fried noodles", price: 225, kcal: 102, type: 'veg' },
-            { category: 'soup', name: "Cream of Chicken Soup", desc: "Creamy soup made from rich chicken stock", price: 275, kcal: 210, type: 'non-veg' },
-            { category: 'soup', name: "Chicken Thukpa Soup", desc: "Traditional spicy Tibetan noodle soup", price: 275, kcal: 493, type: 'non-veg' },
-            { category: 'soup', name: "Chicken Manchow Soup", desc: "Spicy chicken soup topped with fried noodles", price: 275, kcal: 511, type: 'non-veg' },
-
-            // === INDIAN MAINS ===
-            { category: 'main-indian', name: "Bhindi Do Pyaza/Masala", desc: "Okra cooked with plenty of onions & spices", price: 275, kcal: 604, type: 'veg' },
-            { category: 'main-indian', name: "Kaju Curry", desc: "Golden fried cashew nuts cooked in rich gravy", price: 375, kcal: 1336, type: 'veg' },
-            { category: 'main-indian', name: "Methi Malai Mutter", desc: "Fenugreek and green peas in rich, mild creamy gravy", price: 275, kcal: 1217, type: 'veg' },
-            { category: 'main-indian', name: "Subz Birbal Ki Handi", desc: "Mix veg in rich onion gravy with special spices", price: 275, kcal: 413, type: 'veg' },
-            { category: 'main-indian', name: "Kashmiri Dum Aloo", desc: "Baby potatoes simmered in rich Kashmiri gravy", price: 275, kcal: 564, type: 'veg' },
-            { category: 'main-indian', name: "Cheesy Mushroom Mutter", desc: "Mushrooms and green peas in cheesy gravy", price: 325, kcal: 509, type: 'veg' },
-            { category: 'main-indian', name: "Paneer Tikka Masala", desc: "Chargrilled cottage cheese in spicy gravy", price: 325, kcal: 718, type: 'veg' },
-            { category: 'main-indian', name: "Paneer Lababdar", desc: "Rich, tangy, slightly sweet gravy", price: 325, kcal: 422, type: 'veg' },
-            { category: 'main-indian', name: "Chana Masala", desc: "Soft boiled chickpeas cooked in Indian spices", price: 275, kcal: 569, type: 'veg' },
-            { category: 'main-indian', name: "Gosht Delhi Ka Korma", desc: "Lamb chunks in slow-cooked onion gravy", price: 575, kcal: 570, type: 'non-veg' },
-            { category: 'main-indian', name: "Mutton Rogan Josh", desc: "Traditional Kashmiri spiced mutton curry", price: 575, kcal: 570, type: 'non-veg' },
-            { category: 'main-indian', name: "Murgh Lazeez Saag Wala", desc: "Chicken in aromatic spinach gravy", price: 375, kcal: 484, type: 'non-veg' },
-            { category: 'main-indian', name: "Murgh Shahi Korma", desc: "Chicken in special chef's blend gravy", price: 375, kcal: null, type: 'non-veg' },
-            { category: 'main-indian', name: "Murgh Do Pyaza", desc: "Chicken with rich gravy, cashews & vegetables", price: 375, kcal: 1002, type: 'non-veg' },
-            { category: 'main-indian', name: "Butter Chicken", desc: "Boneless chicken in traditional buttery tomato gravy", price: 400, kcal: 610, type: 'non-veg' },
-            { category: 'main-indian', name: "Dum Ki Machhi", desc: "Fish simmered in brown onion gravy (Dum method)", price: 375, kcal: 255, type: 'non-veg' },
-
-            // === GLOBAL MAINS ===
-            { category: 'main-intl', name: "Exotic Veg Thai Curry", desc: "Green, Red, or Yellow curry with coconut milk", price: 375, kcal: 183, type: 'veg' },
-            { category: 'main-intl', name: "Stir Fried Medley of Veg", desc: "Seasonal vegetables stir-fried to perfection", price: 325, kcal: 516, type: 'veg' },
-            { category: 'main-intl', name: "Chilli Paneer Gravy", desc: "Fried paneer in sweet, spicy, and sour sauce", price: 325, kcal: 870, type: 'veg' },
-            { category: 'main-intl', name: "Penne Alfredo", desc: "Pasta in creamy parmesan sauce with garlic bread", price: 375, kcal: 706, type: 'veg' },
-            { category: 'main-intl', name: "Penne Arrabiata", desc: "Tomato, garlic, and red chilli sauce with garlic bread", price: 375, kcal: 709, type: 'veg' },
-            { category: 'main-intl', name: "Baked Veg", desc: "Exotic veg cooked with cheese sauce", price: 375, kcal: 375, type: 'veg' },
-            { category: 'main-intl', name: "Chicken Thai Curry", desc: "Red, Green, or Yellow curry with coconut milk", price: 425, kcal: 743, type: 'non-veg' },
-            { category: 'main-intl', name: "Oriental Chicken", desc: "Hot Garlic, Schezwan, or Black Pepper sauce", price: 475, kcal: 555, type: 'non-veg' },
-            { category: 'main-intl', name: "Grilled Fish Lemon Butter", desc: "Grilled fish with lemon butter & veggies", price: 475, kcal: 446, type: 'non-veg' },
-
-            // === RICE & BREADS ===
-            { category: 'rice-bread', name: "Dal Tadka", desc: "Yellow lentils tempered with cumin and garlic", price: 225, kcal: 684, type: 'veg' },
-            { category: 'rice-bread', name: "Dal Makhani", desc: "Black lentils & kidney beans with butter & cream", price: 325, kcal: 794, type: 'veg' },
-            { category: 'rice-bread', name: "Subz Dum Pukht Biryani", desc: "Vegetable Hyderabadi biryani with raita", price: 300, kcal: 1089, type: 'veg' },
-            { category: 'rice-bread', name: "Jeera Rice", desc: "Steamed rice tempered with cumin seeds", price: 225, kcal: 523, type: 'veg' },
-            { category: 'rice-bread', name: "Hyderabadi Murgh Biryani", desc: "Chicken Dum Biryani served with raita", price: 375, kcal: 1391, type: 'non-veg' },
-            { category: 'rice-bread', name: "Gosht Dum Biryani", desc: "Mutton Dum Biryani served with raita", price: 475, kcal: 674, type: 'non-veg' },
-            { category: 'rice-bread', name: "Fried Rice (Veg)", desc: "Rice stir-fried Chinese style", price: 225, kcal: 991, type: 'veg' },
-            { category: 'rice-bread', name: "Veg Hakka Noodles", desc: "Noodles stir-fried Chinese style", price: 225, kcal: 1005, type: 'veg' },
-            { category: 'rice-bread', name: "Tandoori Roti", desc: "Whole wheat flour bread (Plain/Butter)", price: 50, kcal: 126, type: 'veg' },
-            { category: 'rice-bread', name: "Naan", desc: "Refined flour bread (Plain/Butter)", price: 50, kcal: 268, type: 'veg' },
-            { category: 'rice-bread', name: "Garlic Naan", desc: "Refined flour bread with chopped garlic", price: 110, kcal: 269, type: 'veg' },
-            { category: 'rice-bread', name: "Cheese Chilli Naan", desc: "Coated with cheese and green chilli", price: 125, kcal: 339, type: 'veg' },
-            { category: 'rice-bread', name: "Kulcha", desc: "Refined flour flat bread topped with sesame", price: 75, kcal: 268, type: 'veg' },
-            { category: 'rice-bread', name: "Roomali Roti", desc: "Thin and soft handkerchief bread", price: 175, kcal: 270, type: 'veg' },
-
-            // === DESSERT ===
-            { category: 'dessert', name: "Gulab Jamun", desc: "Deep fried mawa dumplings in syrup (3 pcs)", price: 225, kcal: 668, type: 'veg' },
-            { category: 'dessert', name: "Dry Fruit Moong Dal Halwa", desc: "Moong dal cooked in ghee with dry fruits", price: 275, kcal: 960, type: 'veg' },
-            { category: 'dessert', name: "Kesar Rasmalai", desc: "Saffron flavoured milk dumplings (3 pcs)", price: 275, kcal: 511, type: 'veg' },
-            { category: 'dessert', name: "Rasgulla", desc: "Fresh cottage cheese dumplings in syrup (3 pcs)", price: 275, kcal: 219, type: 'veg' },
-            { category: 'dessert', name: "Fruit Salad", desc: "Seasoned fruits with honey lemon dressing", price: 225, kcal: 171, type: 'veg' },
-            { category: 'dessert', name: "Ice Cream", desc: "2 Scoops (Chocolate, Vanilla, Strawberry, etc)", price: 150, kcal: 62, type: 'veg' },
-
-            // === BEVERAGES ===
-            { category: 'beverages', name: "Tea", desc: "Masala, Plain, or Ginger", price: 100, kcal: 100, type: 'veg' },
-            { category: 'beverages', name: "Coffee", desc: "Espresso, Cappuccino, or Latte", price: 125, kcal: 125, type: 'veg' },
-            { category: 'beverages', name: "Cold Coffee", desc: "Chilled coffee with ice cream & chocolate", price: 175, kcal: 175, type: 'veg' },
-            { category: 'beverages', name: "Milk Shake", desc: "Chocolate, Strawberry, Vanilla, or Banana", price: 175, kcal: 175, type: 'veg' },
-            { category: 'beverages', name: "Mango Smoothie", desc: "Frozen mango crush, sweet yogurt, dry fruits", price: 175, kcal: 175, type: 'veg' },
-            { category: 'beverages', name: "Lassi", desc: "Sweet or Salted creamy yogurt drink", price: 150, kcal: 150, type: 'veg' },
-            { category: 'beverages', name: "Fresh Juice", desc: "Orange, Watermelon, or Pineapple", price: 175, kcal: 175, type: 'veg' },
-            { category: 'beverages', name: "Aerated Drinks", desc: "Pepsi, 7Up, or Mirinda", price: 75, kcal: 75, type: 'veg' },
-            { category: 'beverages', name: "Red Bull", desc: "Energy Drink", price: 125, kcal: 125, type: 'veg' },
-
-            // === MIDNIGHT MEAL ===
-            { category: 'midnight', name: "Veg Grilled Sandwich", desc: "With fries, side salad and ketchup", price: 225, kcal: 681, type: 'veg' },
-            { category: 'midnight', name: "Dal Tadka With Rice", desc: "Half dal, half rice, papad, salad", price: 325, kcal: 882, type: 'veg' },
-            { category: 'midnight', name: "Dal Makhani & Paratha", desc: "Half dal makhani, 2 tawa parathas, salad", price: 375, kcal: 917, type: 'veg' },
-            { category: 'midnight', name: "Paneer Butter Masala & Pulao", desc: "Half paneer, half veg pulao, phulka, salad", price: 425, kcal: 1136, type: 'veg' },
-            { category: 'midnight', name: "Mutton Rogan Josh & Paratha", desc: "Half mutton masala, 2 parathas, salad", price: 475, kcal: 982, type: 'non-veg' },
-            { category: 'midnight', name: "Murgh Makhani With Rice", desc: "Half chicken curry, steamed rice, salad", price: 425, kcal: 1067, type: 'non-veg' }
-        ];
-
-        // --- DOM ELEMENTS & FUNCTIONS ---
-        const categoryNav = document.getElementById('categoryNav');
-        const container = document.getElementById('menuContainer');
-        const searchInput = document.getElementById('searchInput');
-        const clearBtn = document.getElementById('clearSearch');
-
-        // Initialize
-        function init() {
-            renderCategories();
-            renderMenu('all');
-        }
-
-        // Render Category Buttons
-        function renderCategories() {
-            categoryNav.innerHTML = '';
-            categories.forEach((cat, index) => {
-                const btn = document.createElement('button');
-                btn.className = `category-btn whitespace-nowrap px-5 py-2.5 rounded-full text-gray-700 text-sm font-semibold shadow-sm mx-1 ${index === 0 ? 'active' : ''}`;
-                btn.innerText = cat.name;
-                btn.onclick = (e) => {
-                    handleCategoryClick(e.target, cat.id);
-                };
-                categoryNav.appendChild(btn);
-            });
-        }
-
-        function handleCategoryClick(btn, categoryId) {
-            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            // Clear Search when switching categories for cleaner UX
-            searchInput.value = '';
-            toggleClearBtn(false);
-
-            renderMenu(categoryId);
-            
-            // Smooth Scroll to top of Menu Container with a little offset
-            const headerOffset = 180; // Approximate height of header + nav
-            const elementPosition = container.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-            window.scrollTo({
-                top: 0, // Scroll to top of page
-                behavior: "smooth"
-            });
-        }
-
-        // Render Menu Items
-        function renderMenu(filter) {
-            container.innerHTML = '';
-            let filteredItems = filter === 'all' 
-                ? menuData 
-                : menuData.filter(item => item.category === filter);
-
-            if (filteredItems.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-16 text-gray-400 fade-in">
-                        <i class="fas fa-utensils text-4xl mb-3 opacity-30"></i>
-                        <p>No items found in this section.</p>
-                    </div>`;
-                return;
-            }
-
-            // Group by category if showing ALL
-            const groups = filter === 'all' 
-                ? groupBy(filteredItems, 'category') 
-                : { [filter]: filteredItems };
-
-            // Sort groups based on our categories array order
-            categories.forEach(cat => {
-                if (groups[cat.id]) {
-                    const sectionTitle = filter === 'all' 
-                        ? `<div class="sticky top-[72px] bg-[#fdfbf7] z-20 py-3 mb-2 border-b border-[#C5A059] inline-block w-full">
-                             <h2 class="text-xl font-serif font-bold text-[#1a1a1a] pr-4">${cat.name}</h2>
-                           </div>` 
-                        : '';
-
-                    const itemsHtml = groups[cat.id].map(item => createCard(item)).join('');
-                    
-                    const section = document.createElement('div');
-                    section.className = 'mb-8 fade-in';
-                    section.innerHTML = `${sectionTitle}<div class="space-y-4 pt-2">${itemsHtml}</div>`;
-                    container.appendChild(section);
-                }
-            });
-        }
-
-        function createCard(item) {
-            let iconHtml = '';
-            if (item.type === 'veg') {
-                iconHtml = `<div class="veg-icon-box"><div class="veg-dot"></div></div>`;
-            } else if (item.type === 'egg') {
-                iconHtml = `<div class="egg-icon-box"><div class="egg-dot"></div></div>`;
-            } else {
-                iconHtml = `<div class="nonveg-icon-box"><div class="nonveg-dot"></div></div>`;
-            }
-
-            const kcalDisplay = item.kcal ? `<span class="kcal-badge"><i class="fas fa-fire-alt text-[10px]"></i> ${item.kcal} kcal</span>` : '';
-
-            return `
-                <div class="menu-card p-4 relative overflow-hidden">
-                    <div class="flex justify-between items-start gap-3">
-                        <div class="flex-1">
-                            <div class="flex items-center gap-2 mb-1">
-                                ${iconHtml}
-                                <h3 class="font-bold text-gray-800 text-lg font-serif leading-tight">${item.name}</h3>
+            <div class="space-y-16">
+                <!-- Venue 1: Outdoor Lawn -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Pam Grand Party Lawn" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=PAM+Party+Lawn'">
+                    </div>
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand bg-brand-tint px-3.5 py-1.5 rounded-full">
+                            Outdoor Open-Air Venue
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            Pam Grand Party Lawn
+                        </h3>
+                        <p class="text-muted text-base leading-relaxed">
+                            An expansive, manicured green party plot crafted for grand wedding receptions, sangeet nights, and open-air gala dinners under the stars with a dedicated elevated stage and separate dining pavilion.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-200 text-sm">
+                            <div>
+                                <span class="block text-xs text-muted">Floating Capacity</span>
+                                <span class="font-bold text-espresso" id="card-lawn-float">Up to 2,500 Guests</span>
                             </div>
-                            <p class="text-xs text-gray-500 leading-relaxed mb-2 line-clamp-3">${item.desc}</p>
-                            ${kcalDisplay}
+                            <div>
+                                <span class="block text-xs text-muted">Dining Pavilion</span>
+                                <span class="font-bold text-espresso">600 Pax Simultaneous</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Best For</span>
+                                <span class="font-bold text-espresso">Receptions & Garba</span>
+                            </div>
                         </div>
-                        <div class="flex flex-col items-end pl-2">
-                            <span class="text-lg font-bold text-[#C5A059] whitespace-nowrap">₹${item.price}</span>
+                        <div class="pt-2">
+                            <button onclick="selectVenueForInquiry('Pam Grand Party Lawn')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                                <span>Inquire About Party Lawn</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
-            `;
-        }
 
-        // Helper: Group Array by Key
-        function groupBy(xs, key) {
-            return xs.reduce(function(rv, x) {
-                (rv[x[key]] = rv[x[key]] || []).push(x);
-                return rv;
-            }, {});
-        }
+                <!-- Venue 2: Indoor AC Banquet -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 lg:order-2 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Pam Royal AC Banquet Hall" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=PAM+AC+Banquet'">
+                    </div>
+                    <div class="lg:col-span-7 lg:order-1 space-y-5">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand bg-brand-tint px-3.5 py-1.5 rounded-full">
+                            Indoor Central-AC Hall
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            Pam Royal AC Banquet
+                        </h3>
+                        <p class="text-muted text-base leading-relaxed">
+                            A pillarless, high-ceiling luxury banquet hall adorned with warm architectural lighting and acoustic panelling—ideal for daytime wedding pheras, engagements, and corporate galas in year-round climate comfort.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-200 text-sm">
+                            <div>
+                                <span class="block text-xs text-muted">Hall Capacity</span>
+                                <span class="font-bold text-espresso" id="card-hall-float">Up to 800 Guests</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Architecture</span>
+                                <span class="font-bold text-espresso">100% Pillarless</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Attached Rooms</span>
+                                <span class="font-bold text-espresso">2 Private Bridal Suites</span>
+                            </div>
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="selectVenueForInquiry('Pam Royal AC Banquet')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                                <span>Inquire About AC Banquet</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-        // Search Logic
-        function toggleClearBtn(show) {
-            if(show) {
-                clearBtn.classList.remove('hidden');
+                <!-- Venue 3: Combined Buyout -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Full Pam Estate Buyout" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Full+PAM+Estate'">
+                    </div>
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand bg-brand-tint px-3.5 py-1.5 rounded-full">
+                            Complete Exclusive Estate
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            Full Pam Estate (Lawn + AC Banquet)
+                        </h3>
+                        <p class="text-muted text-base leading-relaxed">
+                            Reserve the entire property exclusively for your family. Host daytime ceremonies inside the cool AC Banquet Hall while welcoming evening reception guests across the illuminated Party Lawn.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-200 text-sm">
+                            <div>
+                                <span class="block text-xs text-muted">Combined Capacity</span>
+                                <span class="font-bold text-espresso">Up to 3,200+ Guests</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Guest Suites</span>
+                                <span class="font-bold text-espresso">All 6 Luxury Rooms</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Privacy</span>
+                                <span class="font-bold text-espresso">100% Single-Event</span>
+                            </div>
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="selectVenueForInquiry('Full Pam Estate (Lawn + AC Banquet)')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                                <span>Inquire About Full Estate</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CAPACITY FINDER (CLEAN TWO-COLUMN SPLIT) -->
+    <section id="planner" class="py-20 sm:py-28 px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14">
+            <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Quick Estimator</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                Find the Right Space for Your Guest Count
+            </h2>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Controls -->
+            <div class="lg:col-span-7 space-y-9">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-4">1. Type of Occasion</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="event-type-group">
+                        <button type="button" onclick="setEventType('Grand Wedding', this)" class="event-pill active-pill px-4 py-3 rounded-xl text-xs font-bold border border-brand bg-brand text-white transition">
+                            Wedding
+                        </button>
+                        <button type="button" onclick="setEventType('Sangeet / Garba', this)" class="event-pill px-4 py-3 rounded-xl text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">
+                            Sangeet / Garba
+                        </button>
+                        <button type="button" onclick="setEventType('Engagement / Reception', this)" class="event-pill px-4 py-3 rounded-xl text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">
+                            Reception
+                        </button>
+                        <button type="button" onclick="setEventType('Corporate Gala', this)" class="event-pill px-4 py-3 rounded-xl text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">
+                            Corporate
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-baseline mb-4">
+                        <label for="guest-slider" class="text-xs font-bold uppercase tracking-wider text-muted">2. Expected Guests</label>
+                        <span id="guest-count-label" class="font-serif text-3xl sm:text-4xl font-bold text-brand">650 Guests</span>
+                    </div>
+                    <input type="range" id="guest-slider" min="150" max="3000" step="50" value="650" oninput="updateRecommendation()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-xs text-muted mt-3">
+                        <span>150</span>
+                        <span>800</span>
+                        <span>1,800</span>
+                        <span>3,000+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Recommendation Summary -->
+            <div class="lg:col-span-5 bg-sand rounded-2xl p-8 space-y-5 border border-slate-200/80">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand">Recommended Setup</span>
+                <h3 id="rec-space-title" class="font-serif text-3xl font-bold text-espresso leading-snug">
+                    Pam Royal AC Banquet
+                </h3>
+                <p id="rec-space-desc" class="text-sm text-muted leading-relaxed">
+                    Comfortable indoor climate-controlled seating and buffet flow for 650 guests with zero weather worries.
+                </p>
+                <div class="pt-4 border-t border-slate-300/70 space-y-2 text-xs text-espresso font-medium">
+                    <p><i class="fa-solid fa-car text-brand w-5"></i> <span id="rec-parking">Est. 180+ Valet Parking Slots</span></p>
+                    <p><i class="fa-solid fa-utensils text-brand w-5"></i> <span id="rec-dining">Dedicated Indoor Buffet & Live Counters</span></p>
+                </div>
+                <div class="pt-3">
+                    <button onclick="applyRecommendationToForm()" class="w-full py-3.5 rounded-xl bg-brand text-white font-semibold text-sm hover:bg-brand-dark transition">
+                        Check Availability for This Setup
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE VENUE FLOOR-PLAN & LAYOUT BLUEPRINT -->
+        <div class="mt-16 bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-12">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand">Architectural Layout</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">Interactive Space & Guest-Flow Blueprint</h3>
+                </div>
+                <div class="inline-flex rounded-xl bg-sand p-1.5 border border-slate-200 self-start">
+                    <button type="button" onclick="switchBlueprint('lawn', this)" class="bp-btn px-4 py-2 rounded-lg text-xs font-bold bg-brand text-white transition">
+                        Grand Party Lawn
+                    </button>
+                    <button type="button" onclick="switchBlueprint('banquet', this)" class="bp-btn px-4 py-2 rounded-lg text-xs font-bold text-espresso hover:text-brand transition">
+                        Royal AC Banquet
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lawn Layout Blueprint -->
+            <div id="blueprint-lawn" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 bg-sand/70 rounded-2xl p-6 border border-slate-200">
+                    <svg viewBox="0 0 600 320" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="320" rx="16" fill="#E6EFF2"/>
+                        <!-- Main Lawn Area -->
+                        <rect x="24" y="24" width="360" height="272" rx="12" fill="#D5E7DC" stroke="#1A4352" stroke-width="2"/>
+                        <text x="204" y="155" text-anchor="middle" fill="#1A4352" font-weight="700" font-size="15">MAIN PARTY LAWN (UP TO 2,500 PAX)</text>
+                        <text x="204" y="176" text-anchor="middle" fill="#4A636E" font-size="11">Lush Green Open-Air Carpet + Central Baraat Walkway</text>
+                        <!-- Elevated Stage / Mandap -->
+                        <rect x="114" y="36" width="180" height="44" rx="8" fill="#1A4352"/>
+                        <text x="204" y="62" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12">GRAND STAGE / MANDAP</text>
+                        <!-- Entrance Porch -->
+                        <rect x="134" y="256" width="140" height="30" rx="6" fill="#112D38"/>
+                        <text x="204" y="275" text-anchor="middle" fill="#FFFFFF" font-weight="600" font-size="11">WELCOME ARCH &amp; ENTRY</text>
+                        <!-- Covered Dining Pavilion -->
+                        <rect x="404" y="24" width="172" height="175" rx="12" fill="#FFFFFF" stroke="#1A4352" stroke-width="2"/>
+                        <text x="490" y="106" text-anchor="middle" fill="#1A4352" font-weight="700" font-size="13">COVERED DINING</text>
+                        <text x="490" y="124" text-anchor="middle" fill="#4A636E" font-size="11">600 Pax Buffet Pavilion</text>
+                        <!-- Bridal Suites & Valet -->
+                        <rect x="404" y="214" width="172" height="82" rx="12" fill="#1A4352"/>
+                        <text x="490" y="250" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12">6 AC SUITES &amp; VALET</text>
+                        <text x="490" y="268" text-anchor="middle" fill="#E6EFF2" font-size="10">400+ Car Parking Zone</text>
+                    </svg>
+                </div>
+                <div class="lg:col-span-5 space-y-4">
+                    <h4 class="font-serif text-2xl font-bold text-espresso">Zero-Bottleneck Lawn Flow</h4>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Designed so wedding rituals, stage photography, and dinner service happen simultaneously without crowding.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-espresso">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand"></i><span><strong>Dedicated Dining Pavilion:</strong> Keeps food service sheltered from evening dew or wind.</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand"></i><span><strong>Grand Procession Axis:</strong> Wide central aisle from the welcome arch straight to the main stage.</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand"></i><span><strong>Direct Suite Access:</strong> Private backstage corridor from bridal rooms to stage.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Banquet Layout Blueprint -->
+            <div id="blueprint-banquet" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 bg-sand/70 rounded-2xl p-6 border border-slate-200">
+                    <svg viewBox="0 0 600 320" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="320" rx="16" fill="#E6EFF2"/>
+                        <!-- Pillarless Hall -->
+                        <rect x="24" y="24" width="370" height="272" rx="12" fill="#FFFFFF" stroke="#1A4352" stroke-width="2"/>
+                        <text x="209" y="155" text-anchor="middle" fill="#1A4352" font-weight="700" font-size="15">PILLARLESS AC BANQUET HALL</text>
+                        <text x="209" y="176" text-anchor="middle" fill="#4A636E" font-size="11">Unobstructed Sightlines • Up to 800 Guests</text>
+                        <!-- Banquet Stage -->
+                        <rect x="119" y="36" width="180" height="42" rx="8" fill="#1A4352"/>
+                        <text x="209" y="61" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12">CEREMONY / GALA STAGE</text>
+                        <!-- Pre-Function Foyer -->
+                        <rect x="410" y="24" width="166" height="150" rx="12" fill="#EFF4F6" stroke="#1A4352" stroke-width="2"/>
+                        <text x="493" y="95" text-anchor="middle" fill="#1A4352" font-weight="700" font-size="13">AC BUFFET FOYER</text>
+                        <text x="493" y="114" text-anchor="middle" fill="#4A636E" font-size="11">Separate Dining &amp; Chaat Zone</text>
+                        <!-- Attached Bridal Rooms -->
+                        <rect x="410" y="190" width="166" height="106" rx="12" fill="#1A4352"/>
+                        <text x="493" y="238" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="12">2 ATTACHED SUITES</text>
+                        <text x="493" y="257" text-anchor="middle" fill="#E6EFF2" font-size="10">Private Lounge &amp; Washrooms</text>
+                    </svg>
+                </div>
+                <div class="lg:col-span-5 space-y-4">
+                    <h4 class="font-serif text-2xl font-bold text-espresso">100% Pillarless Climate Comfort</h4>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Every guest enjoys a clear, uninterrupted view of the stage and mandap in whisper-quiet central air-conditioning.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-espresso">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand"></i><span><strong>Zero Interior Columns:</strong> Flexible cluster, theater, or traditional wedding seating.</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand"></i><span><strong>Dedicated Buffet Foyer:</strong> Keeps dining aromas and queues separate from the main hall.</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand"></i><span><strong>Rain-Safe Guarantee:</strong> Ideal for afternoon pheras and summer or monsoon celebrations.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE EVENT PACKAGE CUSTOMIZER -->
+    <section id="packages" class="py-20 sm:py-28 px-6 lg:px-10 bg-sand border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Tailored Hospitality</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                    Build Your Custom Event Package
+                </h2>
+                <p class="text-muted text-base mt-3">
+                    Select your preferred booking duration and facilities below to request an instant customized quote on WhatsApp.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-7 space-y-8">
+                    <!-- Step 1: Duration -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-3">1. Select Booking Duration</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="setDuration('Half-Day Session (6 Hrs)', this)" class="dur-btn p-4 rounded-2xl border border-slate-300 text-left hover:border-brand transition">
+                                <span class="block text-sm font-bold text-espresso">Half-Day Session</span>
+                                <span class="block text-xs text-muted mt-1">Morning or Evening (6 Hrs)</span>
+                            </button>
+                            <button type="button" onclick="setDuration('Full-Day Celebration (14 Hrs)', this)" class="dur-btn p-4 rounded-2xl border-2 border-brand bg-brand-tint/50 text-left transition">
+                                <span class="block text-sm font-bold text-brand">Full-Day Celebration</span>
+                                <span class="block text-xs text-muted mt-1">Day Rituals + Night Reception</span>
+                            </button>
+                            <button type="button" onclick="setDuration('2-Day Complete Wedding Buyout', this)" class="dur-btn p-4 rounded-2xl border border-slate-300 text-left hover:border-brand transition">
+                                <span class="block text-sm font-bold text-espresso">2-Day Wedding Buyout</span>
+                                <span class="block text-xs text-muted mt-1">Haldi, Sangeet &amp; Wedding</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Included Add-ons -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-3">2. Choose Facilities &amp; Services to Include</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-sand/50">
+                                <input type="checkbox" class="pkg-addon w-4 h-4 accent-[#1A4352]" value="6 AC Bridal & Family Suites" checked onchange="updatePackageSummary()">
+                                <span class="font-medium text-espresso">6 AC Bridal &amp; Family Suites</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-sand/50">
+                                <input type="checkbox" class="pkg-addon w-4 h-4 accent-[#1A4352]" value="Uniformed Valet Parking Team" checked onchange="updatePackageSummary()">
+                                <span class="font-medium text-espresso">Uniformed Valet Parking Team</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-sand/50">
+                                <input type="checkbox" class="pkg-addon w-4 h-4 accent-[#1A4352]" value="In-House Stage & Floral Decor" onchange="updatePackageSummary()">
+                                <span class="font-medium text-espresso">In-House Stage &amp; Floral Decor</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-sand/50">
+                                <input type="checkbox" class="pkg-addon w-4 h-4 accent-[#1A4352]" value="Full Commercial Kitchen Access" checked onchange="updatePackageSummary()">
+                                <span class="font-medium text-espresso">Commercial Kitchen Access</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-sand/50">
+                                <input type="checkbox" class="pkg-addon w-4 h-4 accent-[#1A4352]" value="Ambient Lawn & Facade Lighting" checked onchange="updatePackageSummary()">
+                                <span class="font-medium text-espresso">Ambient Lawn &amp; Facade Lighting</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-sand/50">
+                                <input type="checkbox" class="pkg-addon w-4 h-4 accent-[#1A4352]" value="Dedicated Event Supervisor" onchange="updatePackageSummary()">
+                                <span class="font-medium text-espresso">Dedicated Event Supervisor</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package Summary Card -->
+                <div class="lg:col-span-5 bg-brand text-white rounded-2xl p-8 space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-tint">Your Custom Quote Summary</span>
+                    <h3 id="pkg-summary-duration" class="font-serif text-2xl sm:text-3xl font-bold">Full-Day Celebration (14 Hrs)</h3>
+                    <div class="border-t border-white/15 pt-4">
+                        <p class="text-xs uppercase tracking-wider text-brand-tint/80 mb-2.5">Selected Inclusions:</p>
+                        <ul id="pkg-summary-list" class="space-y-2 text-sm text-slate-100">
+                            <li>• 6 AC Bridal &amp; Family Suites</li>
+                            <li>• Uniformed Valet Parking Team</li>
+                            <li>• Commercial Kitchen Access</li>
+                            <li>• Ambient Lawn &amp; Facade Lighting</li>
+                        </ul>
+                    </div>
+                    <div class="pt-3">
+                        <button type="button" onclick="sendPackageToWhatsApp()" class="w-full py-4 px-5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Get Custom Quote on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLEAN FACILITIES & AMENITIES GRID -->
+    <section id="amenities" class="py-20 sm:py-28 px-6 lg:px-10 max-w-7xl mx-auto">
+        <div>
+            <div class="max-w-2xl mb-16">
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Hospitality & Comfort</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                    Thoughtfully Equipped for Effortless Events
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">6 Bridal & Family Suites</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Private air-conditioned dressing suites with full-length vanity mirrors, lounge seating, and attached washrooms.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">400+ Car Valet Parking</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Paved, well-lit private parking compound with uniformed valet attendants for smooth guest arrivals.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Covered Dining & Kitchens</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Hygienic commercial kitchen infrastructure with separate prep zones and a sheltered buffet pavilion.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">100% Silent Power Backup</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Dual heavy-duty acoustic generators ensuring uninterrupted air-conditioning, stage sound, and lighting.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Flexible Decor & Catering</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Choose from our curated in-house culinary & floral panels or bring your preferred wedding planners.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-wheelchair"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Elder-Friendly Access</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Step-free ramped entrances, dedicated drop-off porch, and accessible washrooms across both venues.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAMILY & HOST REVIEWS (SOCIAL PROOF) -->
+    <section class="py-20 sm:py-24 px-6 lg:px-10 bg-sand border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-6">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Guest Experiences</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Trusted by Families Across Padra &amp; Vadodara</h2>
+                </div>
+                <div class="bg-white px-5 py-3.5 rounded-2xl border border-slate-200 flex items-center gap-3 self-start">
+                    <div class="text-gold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="text-xs font-bold text-espresso">4.9 / 5 Google Venue Rating</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+                    <div class="text-gold text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-sm text-muted leading-relaxed">
+                        “We hosted my sister’s daytime wedding in the AC Banquet Hall and evening reception for 1,500 guests on the lawn. Having both spaces on one property made the entire day effortless.”
+                    </p>
+                    <div class="pt-2 border-t border-slate-100">
+                        <p class="font-bold text-sm text-espresso">Patel Family</p>
+                        <p class="text-xs text-muted">Wedding &amp; Reception • Vadodara</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+                    <div class="text-gold text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-sm text-muted leading-relaxed">
+                        “The parking space and valet management at Pam Lawns are unmatched in Padra. None of our elders had to walk far, and the bridal suites were spotless and spacious.”
+                    </p>
+                    <div class="pt-2 border-t border-slate-100">
+                        <p class="font-bold text-sm text-espresso">Shah &amp; Desai Family</p>
+                        <p class="text-xs text-muted">Sangeet &amp; Garba Night • Padra</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+                    <div class="text-gold text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-sm text-muted leading-relaxed">
+                        “A truly pillarless hall with superb acoustics and central AC. Our 600-guest engagement ceremony felt grand, organized, and completely stress-free.”
+                    </p>
+                    <div class="pt-2 border-t border-slate-100">
+                        <p class="font-bold text-sm text-espresso">Mehta Family</p>
+                        <p class="text-xs text-muted">Engagement Ceremony • Vasna-Bhayli</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNCLUTTERED GALLERY SECTION -->
+    <section id="gallery" class="py-20 sm:py-28 px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Visual Showcase</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Moments at Pam</h2>
+            </div>
+
+            <!-- Simple Filter Buttons -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterGallery('all', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold bg-brand text-white transition">All</button>
+                <button onclick="filterGallery('lawn', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">Party Lawn</button>
+                <button onclick="filterGallery('banquet', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">AC Banquet</button>
+                <button onclick="filterGallery('decor', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">Decor & Dining</button>
+            </div>
+        </div>
+
+        <!-- Clean 3-Column Photo Grid with Captions Below Images (No Text Overlays) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+            <figure class="gallery-item space-y-3" data-category="lawn">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Evening Lawn Setup" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Evening+Lawn'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Evening Wedding Reception on the Main Lawn</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="banquet">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="AC Banquet Hall" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=AC+Banquet'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Pillarless Royal AC Banquet Hall</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="decor">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" alt="Floral Mandap" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Floral+Mandap'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Custom Floral Mandap & Stage Architecture</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="decor">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" alt="Banquet Dining" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=Banquet+Dining'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Gourmet Buffet & Covered Dining Pavilion</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="lawn">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Sangeet Night" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Sangeet+Night'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Sangeet & Celebration Lighting</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="banquet">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=80" alt="Corporate Gala" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=Corporate+Gala'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Seated Round-Table Gala Arrangement</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- LOCATION & DIRECT BOOKING INQUIRY -->
+    <section id="contact" class="py-20 sm:py-28 px-6 lg:px-10 bg-brand-dark text-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+            <!-- Left Contact & Google Maps Details -->
+            <div class="lg:col-span-5 space-y-8">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand-tint/80 mb-3">Visit & Connect</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+                        Schedule a Private Venue Walkthrough
+                    </h2>
+                    <p class="text-slate-300 text-base mt-4 leading-relaxed">
+                        Experience the scale of our lawns and banquet hall in person. Reach out to check auspicious wedding dates or request customized packages.
+                    </p>
+                </div>
+
+                <div class="space-y-5 pt-4 border-t border-white/15 text-sm">
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-location-dot text-brand-tint mt-1"></i>
+                        <div>
+                            <p class="font-bold text-white" id="contact-venue-name">Pam Lawns and Banquet</p>
+                            <p class="text-slate-300 mt-0.5" id="contact-address">Main Highway Road, Event District (Click Edit Venue Info to set exact address)</p>
+                            <a href="https://share.google/nEwgKWbczMQHcLXB4P" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-tint font-semibold mt-2 hover:underline">
+                                <span>Open in Google Maps</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-phone text-brand-tint mt-1"></i>
+                        <div>
+                            <p class="font-bold text-white">Booking Desk</p>
+                            <a href="tel:+919099667776" class="text-slate-300 hover:text-white mt-0.5 inline-block" id="contact-phone">+91 90996 67776</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-clock text-brand-tint mt-1"></i>
+                        <div>
+                            <p class="font-bold text-white">Site Visit Hours</p>
+                            <p class="text-slate-300 mt-0.5">Daily: 10:00 AM – 8:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vadodara & Padra Connectivity Badges -->
+                <div class="pt-2">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand-tint/80 mb-3">Easy Connectivity</p>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1.5 rounded-full bg-white/10 text-slate-200">5 Mins from Padra Town</span>
+                        <span class="px-3 py-1.5 rounded-full bg-white/10 text-slate-200">15 Mins from Vasna-Bhayli</span>
+                        <span class="px-3 py-1.5 rounded-full bg-white/10 text-slate-200">25 Mins from Vadodara Station</span>
+                    </div>
+                </div>
+
+                <!-- Embedded Live Google Map -->
+                <div class="rounded-2xl overflow-hidden border border-white/15 shadow-lg h-56 bg-brand">
+                    <iframe
+                        title="Pam Lawns and Banquet Padra Map"
+                        src="https://maps.google.com/maps?q=22.2430625,73.0940625&z=15&output=embed"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Right Clean Inquiry Form -->
+            <div class="lg:col-span-7 bg-white text-espresso rounded-3xl p-8 sm:p-10 shadow-xl">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-6">Check Date Availability</h3>
+
+                <form id="inquiry-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Your Name *</label>
+                            <input type="text" id="form-name" required placeholder="Full name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Phone / WhatsApp *</label>
+                            <input type="tel" id="form-phone" required placeholder="+91 98765 00000" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Event Date *</label>
+                            <input type="date" id="form-date" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Expected Guests</label>
+                            <input type="number" id="form-guests" placeholder="e.g. 600" min="50" max="5000" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Event Type</label>
+                            <select id="form-event" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand">
+                                <option value="Grand Wedding">Grand Wedding</option>
+                                <option value="Sangeet / Garba">Sangeet / Garba Night</option>
+                                <option value="Engagement / Reception">Engagement / Reception</option>
+                                <option value="Corporate Gala">Corporate Gala</option>
+                                <option value="Social Celebration">Birthday / Anniversary</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Preferred Venue</label>
+                            <select id="form-space" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand">
+                                <option value="Pam Grand Party Lawn">Pam Grand Party Lawn</option>
+                                <option value="Pam Royal AC Banquet">Pam Royal AC Banquet</option>
+                                <option value="Full Pam Estate (Lawn + AC Banquet)">Full Pam Estate (Lawn + Banquet)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit" class="flex-1 py-4 px-6 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Inquire via WhatsApp</span>
+                        </button>
+                        <button type="button" onclick="saveDirectCallback()" class="py-4 px-6 rounded-xl border border-slate-300 hover:bg-sand text-espresso font-bold text-sm transition">
+                            Request Callback
+                        </button>
+                    </div>
+                </form>
+
+                <div id="inquiry-feedback" class="hidden mt-5 p-4 rounded-xl bg-brand-tint border border-brand/20 text-brand text-sm font-medium"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMPLE FOOTER WITH VECTOR PAM LOGO -->
+    <footer class="bg-white border-t border-slate-200 pt-12 pb-24 lg:pb-12 px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-muted">
+            <div class="flex items-center gap-4">
+                <svg viewBox="0 0 360 220" class="h-14 w-auto text-brand" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="currentColor">
+                        <path d="M126 124 C115 95, 113 66, 120 42 C126 65, 129 92, 132 120 Z"/>
+                        <path d="M133 115 C129 82, 134 52, 147 28 C148 54, 144 82, 139 112 Z"/>
+                        <path d="M156 86 C182 62, 224 46, 272 52 C226 53, 187 68, 161 90 Z"/>
+                        <path d="M150 88 C154 58, 169 32, 192 14 C180 39, 168 62, 158 88 Z"/>
+                        <path d="M163 82 C176 54, 199 30, 228 16 C208 37, 187 58, 171 82 Z"/>
+                        <path d="M177 75 C198 52, 228 36, 262 28 C234 43, 206 58, 184 76 Z"/>
+                        <path d="M193 67 C219 50, 250 40, 282 38 C254 48, 225 57, 199 69 Z"/>
+                        <path d="M210 61 C238 51, 268 48, 296 52 C268 56, 240 59, 214 64 Z"/>
+                        <path d="M169 84 C194 74, 222 74, 246 82 C221 82, 195 82, 172 88 Z"/>
+                        <path d="M204 66 C234 65, 265 70, 290 79 C263 78, 234 74, 207 70 Z"/>
+                    </g>
+                    <g stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M44 140 L44 108"/>
+                        <path d="M44 82 L82 82 C98 82, 108 91, 108 103 C108 115, 98 122, 82 122 L44 122"/>
+                        <path d="M126 140 L154 88"/>
+                        <path d="M163 88 L194 140"/>
+                        <path d="M226 140 L226 85 L260 118 L294 85 L294 140"/>
+                    </g>
+                    <g fill="currentColor">
+                        <polygon points="40,165 162,163 162,167"/>
+                        <path d="M170 158 L173 163 L178 165 L173 167 L170 172 L167 167 L162 165 L167 163 Z"/>
+                        <polygon points="300,165 178,163 178,167"/>
+                    </g>
+                    <text x="170" y="198" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="25" letter-spacing="3.5">
+                        LAWNS &amp; BANQUET
+                    </text>
+                </svg>
+                <span class="font-serif text-lg font-bold text-espresso" id="footer-brand">Pam Lawns and Banquet</span>
+            </div>
+            <p class="text-xs">&copy; <span id="year"></span> Pam Lawns and Banquet. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- THUMB-FRIENDLY MOBILE FLOATING ACTION BAR -->
+    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+            <a href="tel:+919099667776" class="py-2.5 rounded-xl bg-sand text-espresso flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <i class="fa-solid fa-phone text-brand"></i>
+                <span>Call Now</span>
+            </a>
+            <a href="https://wa.me/919099667776?text=Hello%20Pam%20Lawns%20and%20Banquet!%20I%20would%20like%20to%20inquire%20about%20event%20dates." target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-[#25D366] text-white flex items-center justify-center gap-1.5 active:scale-95 transition shadow-xs">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a href="https://share.google/nEwgKWbczMQHcLXB4P" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-brand text-white flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Directions</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- OWNER VENUE DETAILS MODAL -->
+    <div id="customizer-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <h3 class="font-serif text-2xl font-bold text-espresso">Edit Venue Details</h3>
+                <button onclick="toggleCustomizer()" class="text-muted hover:text-espresso p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-muted mb-1">Venue Name</label>
+                    <input type="text" id="cust-name" value="Pam Lawns and Banquet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-muted mb-1">Full Address / Landmark</label>
+                    <input type="text" id="cust-address" placeholder="e.g. Ring Road, Near Highway Circle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-muted mb-1">WhatsApp Booking Number</label>
+                    <input type="text" id="cust-whatsapp" value="919876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-muted mb-1">Lawn Capacity</label>
+                        <input type="text" id="cust-lawn" value="2,500+" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-muted mb-1">Banquet Capacity</label>
+                        <input type="text" id="cust-hall" value="800+" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end gap-3">
+                <button onclick="toggleCustomizer()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold">Cancel</button>
+                <button onclick="applyVenueCustomization()" class="px-5 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brand-dark">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let venueConfig = {
+            name: 'Pam Lawns and Banquet',
+            address: '63VV+6JM, Padra, Gujarat 391440',
+            whatsapp: '919099667776',
+            lawnCap: '2,500+',
+            hallCap: '800+'
+        };
+
+        let selectedEventType = 'Grand Wedding';
+        let selectedDuration = 'Full-Day Celebration (14 Hrs)';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 14);
+            document.getElementById('form-date').min = new Date().toISOString().split('T')[0];
+            updateRecommendation();
+            updatePackageSummary();
+        });
+
+        function switchBlueprint(type, btn) {
+            document.querySelectorAll('.bp-btn').forEach(b => {
+                b.classList.remove('bg-brand', 'text-white');
+                b.classList.add('text-espresso');
+            });
+            btn.classList.remove('text-espresso');
+            btn.classList.add('bg-brand', 'text-white');
+
+            if (type === 'lawn') {
+                document.getElementById('blueprint-lawn').classList.remove('hidden');
+                document.getElementById('blueprint-banquet').classList.add('hidden');
             } else {
-                clearBtn.classList.add('hidden');
+                document.getElementById('blueprint-banquet').classList.remove('hidden');
+                document.getElementById('blueprint-lawn').classList.add('hidden');
             }
         }
 
-        searchInput.addEventListener('input', (e) => {
-            const term = e.target.value.toLowerCase();
-            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-            
-            toggleClearBtn(term.length > 0);
-            
-            if (!term) {
-                document.querySelector('.category-btn').classList.add('active'); // Reset to All
-                renderMenu('all');
+        function setDuration(durationText, btn) {
+            selectedDuration = durationText;
+            document.querySelectorAll('.dur-btn').forEach(b => {
+                b.classList.remove('border-2', 'border-brand', 'bg-brand-tint/50');
+                b.classList.add('border', 'border-slate-300');
+                b.querySelector('span:first-child').classList.remove('text-brand');
+                b.querySelector('span:first-child').classList.add('text-espresso');
+            });
+            btn.classList.remove('border', 'border-slate-300');
+            btn.classList.add('border-2', 'border-brand', 'bg-brand-tint/50');
+            btn.querySelector('span:first-child').classList.remove('text-espresso');
+            btn.querySelector('span:first-child').classList.add('text-brand');
+            updatePackageSummary();
+        }
+
+        function updatePackageSummary() {
+            document.getElementById('pkg-summary-duration').textContent = selectedDuration;
+            const listEl = document.getElementById('pkg-summary-list');
+            const checked = Array.from(document.querySelectorAll('.pkg-addon:checked')).map(cb => cb.value);
+
+            if (checked.length === 0) {
+                listEl.innerHTML = '<li>• Venue Space Rental Only</li>';
+            } else {
+                listEl.innerHTML = checked.map(item => `<li>• ${item}</li>`).join('');
+            }
+        }
+
+        function sendPackageToWhatsApp() {
+            const checked = Array.from(document.querySelectorAll('.pkg-addon:checked')).map(cb => cb.value);
+            const addonsText = checked.length ? checked.join(', ') : 'Venue Space Only';
+            const message = `Hello ${venueConfig.name}! I built a custom package on your website:\n\n` +
+                `*Duration:* ${selectedDuration}\n` +
+                `*Selected Facilities:* ${addonsText}\n\n` +
+                `Please share availability and package pricing.`;
+
+            const whatsappUrl = `https://wa.me/${venueConfig.whatsapp}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function saveDirectCallback() {
+            const name = document.getElementById('form-name').value.trim();
+            const phone = document.getElementById('form-phone').value.trim();
+            const feedback = document.getElementById('inquiry-feedback');
+
+            if (!name || !phone) {
+                feedback.textContent = 'Please enter your name and phone number first so our team can call you back.';
+                feedback.classList.remove('hidden');
                 return;
             }
 
-            container.innerHTML = '';
-            const matches = menuData.filter(item => 
-                item.name.toLowerCase().includes(term) || 
-                item.desc.toLowerCase().includes(term)
-            );
-
-            if (matches.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 text-gray-400 fade-in">
-                        <p>No results for "${e.target.value}"</p>
-                    </div>`;
-                return;
-            }
-
-            const itemsHtml = matches.map(item => createCard(item)).join('');
-            container.innerHTML = `<div class="space-y-4 fade-in">${itemsHtml}</div>`;
-        });
-
-        clearBtn.addEventListener('click', () => {
-            searchInput.value = '';
-            toggleClearBtn(false);
-            document.querySelector('.category-btn').click(); // Reset to All
-        });
-
-        // Start
-        init();
-
+            feedback.textContent = `Thank you, ${name}! Our event manager at ${venueConfig.name} will call you shortly at ${phone}.`;
+            feedback.classList.remove('hidden');
+        }
     </script>
 </body>
 </html>
