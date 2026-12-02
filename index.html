@@ -128,7 +128,6 @@
 
             <!-- Action Buttons -->
             <div class="flex items-center gap-3">
-    
                 <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition shadow-sm">
                     Check Dates
                 </a>
@@ -147,9 +146,6 @@
                 <a href="#gallery" onclick="toggleMobileMenu()">Photo Gallery</a>
                 <a href="#contact" onclick="toggleMobileMenu()">Location & Inquiry</a>
             </div>
-            <button onclick="toggleMobileMenu(); toggleCustomizer();" class="w-full py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-espresso">
-                <i class="fa-solid fa-pen text-brand mr-1"></i> Edit Venue Details
-            </button>
         </div>
     </header>
 
@@ -573,8 +569,8 @@
                         <i class="fa-solid fa-location-dot text-brand-tint mt-1"></i>
                         <div>
                             <p class="font-bold text-white" id="contact-venue-name">Pam Lawns and Banquet</p>
-                            <p class="text-slate-300 mt-0.5" id="contact-address">63VV+6JM, Padra, Gujarat 391440</p>
-                            <a href="https://www.google.com/maps/dir//Pam+Lawns+and+Banquet,+63VV%2B6JM,+Padra,+Gujarat+391440/@22.2832348,73.1525556,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x395fc70016d86179:0x7932cd97cac78be1!2m2!1d73.0940625!2d22.2430625?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-tint font-semibold mt-2 hover:underline">
+                            <p class="text-slate-300 mt-0.5" id="contact-address">Main Highway Road, Event District (Click Edit Venue Info to set exact address)</p>
+                            <a href="https://share.google/nEwgKWbczMQHcLXB4P" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-tint font-semibold mt-2 hover:underline">
                                 <span>Open in Google Maps</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                             </a>
@@ -585,7 +581,7 @@
                         <i class="fa-solid fa-phone text-brand-tint mt-1"></i>
                         <div>
                             <p class="font-bold text-white">Booking Desk</p>
-                            <p class="text-slate-300 mt-0.5" id="contact-phone">+919099667776</p>
+                            <a href="tel:+919099667776" class="text-slate-300 hover:text-white mt-0.5 inline-block" id="contact-phone">+91 90996 67776</a>
                         </div>
                     </div>
 
@@ -723,7 +719,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-muted mb-1">WhatsApp Booking Number</label>
-                    <input type="text" id="cust-whatsapp" value="+919099667776" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    <input type="text" id="cust-whatsapp" value="919876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -747,8 +743,8 @@
     <script>
         let venueConfig = {
             name: 'Pam Lawns and Banquet',
-            address: 'Main Highway Road, Event District',
-            whatsapp: '+919099667776',
+            address: '63VV+6JM, Padra, Gujarat 391440',
+            whatsapp: '919099667776',
             lawnCap: '2,500+',
             hallCap: '800+'
         };
@@ -773,8 +769,8 @@
 
         function applyVenueCustomization() {
             const name = document.getElementById('cust-name').value.trim() || 'Pam Lawns and Banquet';
-            const address = document.getElementById('cust-address').value.trim() || 'Main Highway Road, Event District';
-            const rawPhone = document.getElementById('cust-whatsapp').value.replace(/\D/g, '') || '+919099667776';
+            const address = document.getElementById('cust-address').value.trim() || '63VV+6JM, Padra, Gujarat 391440';
+            const rawPhone = document.getElementById('cust-whatsapp').value.replace(/\D/g, '') || '919099667776';
             const lawnCap = document.getElementById('cust-lawn').value.trim() || '2,500+';
             const hallCap = document.getElementById('cust-hall').value.trim() || '800+';
 
