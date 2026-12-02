@@ -1,555 +1,919 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pam Premium | The Director's Cut</title>
-    
+    <title>PAM Lawns & Banquet | Luxury Wedding Lawn & AC Banquet Hall</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F9FBFC',
+                        sand: '#EFF4F6',
+                        espresso: '#122932',
+                        muted: '#4A636E',
+                        gold: {
+                            DEFAULT: '#B8860B',
+                            light: '#D4AF37',
+                            soft: '#EBF3F5'
+                        },
+                        /* Exact Deep Petrol Teal from your PAM Logo */
+                        brand: {
+                            DEFAULT: '#1A4352',
+                            dark: '#112D38',
+                            light: '#275E72',
+                            tint: '#E6EFF2'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
-        :root {
-            --gold: #C5A059;
-            --gold-dark: #A68340;
-            --charcoal: #0D0D0D;
-            --sand: #F7F5F2;
-            --white: #FFFFFF;
-            --serif: 'Cormorant Garamond', serif;
-            --sans: 'DM Sans', sans-serif;
-            --transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* --- Theme Management --- */
-        body.theme-night { background-color: var(--charcoal); color: var(--white); }
-        body.theme-night .bg-sand { background-color: #151515; }
-        body.theme-night .text-charcoal { color: var(--white); }
-        body.theme-night .glass-booking { background: rgba(13, 13, 13, 0.9); color: white; border: 1px solid rgba(255,255,255,0.1); }
-        body.theme-night .glass-booking label { color: var(--gold); }
-        body.theme-night .glass-booking input { color: white; border-bottom-color: rgba(255,255,255,0.2); }
-
         body {
-            background-color: var(--white);
-            font-family: var(--sans);
-            color: var(--charcoal);
+            background-color: #F9FBFC;
+            color: #122932;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
-            cursor: none;
-            transition: background-color 1s ease, color 1s ease;
         }
-
-        /* --- Smart Cursor --- */
-        #cursor {
-            width: 12px; height: 12px; background: var(--gold);
-            border-radius: 50%; position: fixed; pointer-events: none;
-            z-index: 9999; transition: width 0.3s, height 0.3s, background 0.3s;
-            display: flex; align-items: center; justify-content: center;
+        /* Clean Range Slider Styling matching PAM Teal */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #1A4352;
+            border: 3px solid #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(26, 67, 82, 0.35);
         }
-        #cursor span { 
-            font-size: 8px; color: white; font-weight: bold; 
-            letter-spacing: 1px; text-transform: uppercase; opacity: 0; 
-            transition: opacity 0.3s; pointer-events: none;
-        }
-
-        /* --- Curtain Transition --- */
-        .curtain {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--charcoal); z-index: 10000;
-            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .curtain.open { transform: translateY(-100%); }
-
-        /* --- Noise Overlay --- */
-        .grain {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Grain_Noise.png');
-            opacity: 0.04; pointer-events: none; z-index: 9998;
-        }
-
-        /* --- Nav Story Rail --- */
-        .nav-rail {
-            position: fixed; left: 40px; top: 50%; transform: translateY(-50%);
-            z-index: 100; display: flex; flex-direction: column; gap: 30px;
-        }
-        .rail-item { display: flex; align-items: center; gap: 15px; cursor: pointer; }
-        .rail-dot { width: 4px; height: 4px; background: #DDD; border-radius: 50%; transition: var(--transition); }
-        .rail-label { 
-            font-size: 9px; text-transform: uppercase; letter-spacing: 2px; 
-            opacity: 0; transform: translateX(-10px); transition: var(--transition);
-            color: var(--gold);
-        }
-        .rail-item:hover .rail-label, .rail-item.active .rail-label { opacity: 1; transform: translateX(0); }
-        .rail-item.active .rail-dot { height: 30px; background: var(--gold); border-radius: 4px; }
-
-        /* --- Atmosphere & Sound UI --- */
-        .ui-dock {
-            position: fixed; bottom: 40px; left: 40px; z-index: 100;
-            display: flex; flex-direction: column; gap: 15px;
-        }
-        .atmosphere-toggle, .sound-toggle {
-            display: flex; align-items: center; gap: 12px;
-            background: rgba(0,0,0,0.05); padding: 10px 18px; border-radius: 30px;
-            backdrop-filter: blur(15px); cursor: pointer; transition: all 0.3s;
-        }
-        body.theme-night .atmosphere-toggle, body.theme-night .sound-toggle { background: rgba(255,255,255,0.05); }
-
-        .sound-wave { display: flex; align-items: flex-end; gap: 2px; height: 10px; }
-        .wave-bar { width: 2px; background: var(--gold); animation: wave 1s infinite alternate; }
-        @keyframes wave { from { height: 2px; } to { height: 10px; } }
-        .wave-bar:nth-child(2) { animation-delay: 0.2s; }
-        .wave-bar:nth-child(3) { animation-delay: 0.4s; }
-
-        /* --- Animations --- */
-        .reveal { opacity: 0; transform: translateY(40px); transition: var(--transition); }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        
-        .split-text span { display: inline-block; opacity: 0; transform: translateY(20px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .split-text.visible span { opacity: 1; transform: translateY(0); }
-
-        .hero-zoom { animation: slowPan 45s infinite alternate linear; }
-        @keyframes slowPan { from { transform: scale(1.1) rotate(-1deg); } to { transform: scale(1.1) rotate(1deg); } }
-
-        h1, h2, h3 { font-family: var(--serif); line-height: 1; }
-
-        /* --- Horizontal Gallery --- */
-        .horizontal-scroll {
-            display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-            scrollbar-width: none; -ms-overflow-style: none;
-        }
-        .horizontal-scroll::-webkit-scrollbar { display: none; }
-        .gallery-slide { 
-            flex: 0 0 80vw; height: 60vh; scroll-snap-align: center; 
-            margin-right: 40px; position: relative; overflow: hidden;
-        }
-
-        /* --- Magnetic Logo --- */
-        .magnetic { display: inline-block; transition: transform 0.2s ease-out; }
-
-        /* --- 3D Room Cards --- */
-        .room-3d { transition: transform 0.1s ease-out; transform-style: preserve-3d; }
     </style>
 </head>
-<body class="theme-day">
+<body class="antialiased selection:bg-brand selection:text-white">
 
-    <div class="curtain" id="loadingCurtain"></div>
-    <div id="cursor"><span>View</span></div>
-    <div class="grain"></div>
+    <!-- MINIMALIST SINGLE-ROW HEADER WITH CUSTOM VECTOR PAM LOGO -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-24 flex items-center justify-between">
+            <!-- Official PAM Lawns & Banquet Vector Logo -->
+            <a href="#" class="flex items-center group focus:outline-none" aria-label="PAM Lawns & Banquet Home">
+                <svg viewBox="0 0 360 220" class="h-16 sm:h-20 w-auto text-brand transition-transform duration-300 group-hover:scale-[1.02]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Palm Frond Rising Behind the 'A' -->
+                    <g fill="currentColor">
+                        <!-- Left Vertical Palm Blades -->
+                        <path d="M126 124 C115 95, 113 66, 120 42 C126 65, 129 92, 132 120 Z"/>
+                        <path d="M133 115 C129 82, 134 52, 147 28 C148 54, 144 82, 139 112 Z"/>
+                        <!-- Central Curved Arching Stem -->
+                        <path d="M156 86 C182 62, 224 46, 272 52 C226 53, 187 68, 161 90 Z"/>
+                        <!-- Upper Sweeping Frond Blades -->
+                        <path d="M150 88 C154 58, 169 32, 192 14 C180 39, 168 62, 158 88 Z"/>
+                        <path d="M163 82 C176 54, 199 30, 228 16 C208 37, 187 58, 171 82 Z"/>
+                        <path d="M177 75 C198 52, 228 36, 262 28 C234 43, 206 58, 184 76 Z"/>
+                        <path d="M193 67 C219 50, 250 40, 282 38 C254 48, 225 57, 199 69 Z"/>
+                        <path d="M210 61 C238 51, 268 48, 296 52 C268 56, 240 59, 214 64 Z"/>
+                        <!-- Lower Right Drooping Frond Blades -->
+                        <path d="M169 84 C194 74, 222 74, 246 82 C221 82, 195 82, 172 88 Z"/>
+                        <path d="M204 66 C234 65, 265 70, 290 79 C263 78, 234 74, 207 70 Z"/>
+                    </g>
 
-    <!-- UI Dock -->
-    <div class="ui-dock">
-        <div class="atmosphere-toggle" id="themeSwitcher">
-            <div class="w-8 h-4 bg-black/10 rounded-full relative transition-all duration-500" id="toggleTrack">
-                <div class="absolute left-1 top-1 w-2 h-2 bg-white rounded-full shadow-md transition-all duration-500" id="toggleBall"></div>
-            </div>
-            <span class="text-[9px] uppercase tracking-[2px] font-bold" id="themeLabel">Day Mode</span>
-        </div>
-        <div class="sound-toggle">
-            <div class="sound-wave">
-                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-            </div>
-            <span class="text-[9px] uppercase tracking-[2px] font-bold">Ambient Sound</span>
-        </div>
-    </div>
+                    <!-- Custom Rounded Geometric 'PAM' Wordmark -->
+                    <g stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Letter P -->
+                        <path d="M44 140 L44 108"/>
+                        <path d="M44 82 L82 82 C98 82, 108 91, 108 103 C108 115, 98 122, 82 122 L44 122"/>
+                        <!-- Letter A (Apexless / Stylized Peak) -->
+                        <path d="M126 140 L154 88"/>
+                        <path d="M163 88 L194 140"/>
+                        <!-- Letter M -->
+                        <path d="M226 140 L226 85 L260 118 L294 85 L294 140"/>
+                    </g>
 
-    <!-- Navigation Rail -->
-    <div class="nav-rail hidden xl:flex">
-        <div class="rail-item active" data-sec="hero">
-            <div class="rail-dot"></div><span class="rail-label">The Arrival</span>
-        </div>
-        <div class="rail-item" data-sec="about">
-            <div class="rail-dot"></div><span class="rail-label">The Heritage</span>
-        </div>
-        <div class="rail-item" data-sec="gallery">
-            <div class="rail-dot"></div><span class="rail-label">The Rhythm</span>
-        </div>
-        <div class="rail-item" data-sec="rooms">
-            <div class="rail-dot"></div><span class="rail-label">The Sanctuary</span>
-        </div>
-        <div class="rail-item" data-sec="contact">
-            <div class="rail-dot"></div><span class="rail-label">The Compass</span>
-        </div>
-    </div>
+                    <!-- Tapered Horizontal Divider with 4-Point Star -->
+                    <g fill="currentColor">
+                        <polygon points="40,165 162,163 162,167"/>
+                        <path d="M170 158 L173 163 L178 165 L173 167 L170 172 L167 167 L162 165 L167 163 Z"/>
+                        <polygon points="300,165 178,163 178,167"/>
+                    </g>
 
-    <!-- Header -->
-    <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] h-24 flex items-center transition-all duration-500">
-        <div class="container mx-auto px-10 flex justify-between items-center">
-            <a href="#" class="logo text-white text-2xl font-serif font-bold tracking-widest uppercase transition-colors duration-500 magnetic">
-                Pam <span class="italic text-[#C5A059]">Premium</span>
+                    <!-- Serif Subtitle: LAWNS & BANQUET -->
+                    <text x="170" y="198" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="25" letter-spacing="3.5">
+                        LAWNS &amp; BANQUET
+                    </text>
+                </svg>
+                <span id="brand-name" class="sr-only">Pam Lawns and Banquet</span>
             </a>
-            
-            <div class="hidden lg:flex gap-16">
-                <a href="#about" class="nav-link text-white text-[10px] uppercase tracking-[4px] font-bold hover:text-[#C5A059] magnetic">Heritage</a>
-                <a href="#rooms" class="nav-link text-white text-[10px] uppercase tracking-[4px] font-bold hover:text-[#C5A059] magnetic">Suites</a>
-                <a href="#contact" class="nav-link text-white text-[10px] uppercase tracking-[4px] font-bold hover:text-[#C5A059] magnetic">Location</a>
-            </div>
 
-            <div class="flex items-center gap-10">
-                <a href="#rooms" class="bg-[#C5A059] text-white px-10 py-4 text-[10px] uppercase tracking-[3px] font-bold hover:bg-white hover:text-black transition-all magnetic">Book a Stay</a>
+            <!-- Clean Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-muted">
+                <a href="#spaces" class="hover:text-brand transition">Venues</a>
+                <a href="#planner" class="hover:text-brand transition">Capacity Finder</a>
+                <a href="#amenities" class="hover:text-brand transition">Facilities</a>
+                <a href="#gallery" class="hover:text-brand transition">Gallery</a>
+                <a href="#contact" class="hover:text-brand transition">Location & Booking</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCustomizer()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 text-espresso text-xs font-semibold hover:bg-sand transition">
+                    <i class="fa-solid fa-pen text-brand"></i> Edit Venue Info
+                </button>
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition shadow-sm">
+                    Check Dates
+                </a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-espresso" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
             </div>
         </div>
-    </nav>
 
-    <!-- Hero Cinematic -->
-    <section id="hero" class="relative h-screen w-full flex items-center overflow-hidden bg-black">
-        <div class="absolute inset-0 z-0">
-            <div class="hero-zoom w-full h-full bg-[url('https://pampremiumhotel.com/wp-content/uploads/2026/02/DSC02311-1-scaled.jpg')] bg-cover bg-center opacity-70"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <!-- Clean Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-6 space-y-4">
+            <div class="flex flex-col space-y-3 text-base font-medium text-espresso">
+                <a href="#spaces" onclick="toggleMobileMenu()">Venues & Capacities</a>
+                <a href="#planner" onclick="toggleMobileMenu()">Guest Capacity Finder</a>
+                <a href="#amenities" onclick="toggleMobileMenu()">Facilities & Amenities</a>
+                <a href="#gallery" onclick="toggleMobileMenu()">Photo Gallery</a>
+                <a href="#contact" onclick="toggleMobileMenu()">Location & Inquiry</a>
+            </div>
+            <button onclick="toggleMobileMenu(); toggleCustomizer();" class="w-full py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-espresso">
+                <i class="fa-solid fa-pen text-brand mr-1"></i> Edit Venue Details
+            </button>
         </div>
+    </header>
 
-        <div class="container relative z-10 mx-auto px-10">
-            <div class="max-w-6xl">
-                <div class="flex items-center gap-6 text-[#C5A059] text-[10px] tracking-[6px] uppercase font-bold mb-10 reveal">
-                    <span id="greeting">Welcome</span> • Vadodara · Since 2025
-                </div>
-                <h1 class="text-white text-7xl md:text-[160px] mb-10 leading-[0.8] tracking-tighter split-text" id="heroTitle">
-                    A Narrative <br><span class="italic text-[#C5A059] ml-16 md:ml-40">of Luxury.</span>
-                </h1>
-                <p class="text-white/40 text-xl md:text-3xl font-light max-w-xl mb-16 leading-relaxed reveal">
-                    Enter a world where time slows down. A sanctuary curated for those who seek the extraordinary.
+    <!-- SPACIOUS HERO SECTION (ZERO OVERLAPPING CARDS) -->
+    <section class="py-16 sm:py-24 px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Left Text Column -->
+            <div class="lg:col-span-6 space-y-7">
+                <p id="hero-location-tag" class="text-xs font-bold uppercase tracking-[0.25em] text-brand">
+                    Grand Party Plot & Pillarless AC Banquet
                 </p>
+
+                <h1 class="font-serif text-4xl sm:text-6xl font-bold text-espresso leading-[1.08]">
+                    Celebrate Life’s Grandest Moments in <span class="italic font-normal text-brand">Timeless Style</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-muted leading-relaxed">
+                    Welcome to <strong class="text-espresso font-semibold" id="hero-venue-inline">Pam Lawns and Banquet</strong>—featuring sprawling lush green lawns and a luxury air-conditioned banquet hall designed for weddings, receptions, and unforgettable family milestones.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="#contact" class="px-8 py-4 rounded-full bg-brand text-white font-semibold text-sm text-center hover:bg-brand-dark transition shadow-md">
+                        Check Date Availability
+                    </a>
+                    <a href="#spaces" class="px-8 py-4 rounded-full border border-slate-300 text-espresso font-semibold text-sm text-center hover:bg-sand transition">
+                        Explore Our Spaces
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Unobstructed Hero Photo -->
+            <div class="lg:col-span-6">
+                <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85" 
+                         alt="Pam Lawns and Banquet Evening View" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/1200x900/1A4352/FFFFFF?text=PAM+Lawns+%26+Banquet'">
+                </div>
             </div>
         </div>
 
-        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 reveal">
-            <div class="w-[1px] h-12 bg-white/30 relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-full bg-[#C5A059] animate-bounce"></div>
+        <!-- Clean Dedicated Key Figures Strip Below Hero -->
+        <div class="mt-16 pt-12 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-brand" id="stat-lawn-cap">2,500+</p>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">Party Lawn Capacity</p>
+            </div>
+            <div>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-brand" id="stat-hall-cap">800+</p>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">AC Banquet Capacity</p>
+            </div>
+            <div>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-brand">400+ Cars</p>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">Private Valet Parking</p>
+            </div>
+            <div>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-brand">6 Suites</p>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">Bridal & Family Rooms</p>
             </div>
         </div>
     </section>
 
-    <!-- Dynamic Booking Dock -->
-    <div class="relative z-50">
-        <div class="container mx-auto px-10 -mt-24">
-            <div class="glass-booking p-12 md:p-16 shadow-[0_50px_100px_rgba(0,0,0,0.15)] rounded-sm">
-                <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 items-end">
-                    <div class="space-y-4">
-                        <label class="text-[9px] uppercase tracking-[4px] font-bold text-[#C5A059]">Arrival</label>
-                        <input type="date" value="2026-04-14" class="w-full bg-transparent border-b border-black/10 py-3 outline-none focus:border-[#C5A059] text-sm">
+    <!-- VENUES & SPACES (CLEAN EDITORIAL ROWS, ZERO OVERLAY TEXT) -->
+    <section id="spaces" class="py-20 sm:py-28 px-6 lg:px-10 bg-sand border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-16">
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Our Venues</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                    Three Distinct Ways to Host Your Celebration
+                </h2>
+            </div>
+
+            <div class="space-y-16">
+                <!-- Venue 1: Outdoor Lawn -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Pam Grand Party Lawn" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=PAM+Party+Lawn'">
                     </div>
-                    <div class="space-y-4">
-                        <label class="text-[9px] uppercase tracking-[4px] font-bold text-[#C5A059]">Departure</label>
-                        <input type="date" value="2026-04-15" class="w-full bg-transparent border-b border-black/10 py-3 outline-none focus:border-[#C5A059] text-sm">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand bg-brand-tint px-3.5 py-1.5 rounded-full">
+                            Outdoor Open-Air Venue
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            Pam Grand Party Lawn
+                        </h3>
+                        <p class="text-muted text-base leading-relaxed">
+                            An expansive, manicured green party plot crafted for grand wedding receptions, sangeet nights, and open-air gala dinners under the stars with a dedicated elevated stage and separate dining pavilion.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-200 text-sm">
+                            <div>
+                                <span class="block text-xs text-muted">Floating Capacity</span>
+                                <span class="font-bold text-espresso" id="card-lawn-float">Up to 2,500 Guests</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Dining Pavilion</span>
+                                <span class="font-bold text-espresso">600 Pax Simultaneous</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Best For</span>
+                                <span class="font-bold text-espresso">Receptions & Garba</span>
+                            </div>
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="selectVenueForInquiry('Pam Grand Party Lawn')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                                <span>Inquire About Party Lawn</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
                     </div>
-                    <div class="space-y-4">
-                        <label class="text-[9px] uppercase tracking-[4px] font-bold text-[#C5A059]">Occupancy</label>
-                        <select class="w-full bg-transparent border-b border-black/10 py-3 outline-none focus:border-[#C5A059] text-sm">
-                            <option>1 Adult</option><option selected>2 Adults</option><option>Family Suite</option>
-                        </select>
+                </div>
+
+                <!-- Venue 2: Indoor AC Banquet -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 lg:order-2 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Pam Royal AC Banquet Hall" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=PAM+AC+Banquet'">
                     </div>
-                    <div class="space-y-4">
-                        <label class="text-[9px] uppercase tracking-[4px] font-bold text-[#C5A059]">Suites</label>
-                        <select class="w-full bg-transparent border-b border-black/10 py-3 outline-none focus:border-[#C5A059] text-sm">
-                            <option>All Collections</option><option>Premier Family</option><option>Premier Twin</option>
-                        </select>
+                    <div class="lg:col-span-7 lg:order-1 space-y-5">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand bg-brand-tint px-3.5 py-1.5 rounded-full">
+                            Indoor Central-AC Hall
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            Pam Royal AC Banquet
+                        </h3>
+                        <p class="text-muted text-base leading-relaxed">
+                            A pillarless, high-ceiling luxury banquet hall adorned with warm architectural lighting and acoustic panelling—ideal for daytime wedding pheras, engagements, and corporate galas in year-round climate comfort.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-200 text-sm">
+                            <div>
+                                <span class="block text-xs text-muted">Hall Capacity</span>
+                                <span class="font-bold text-espresso" id="card-hall-float">Up to 800 Guests</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Architecture</span>
+                                <span class="font-bold text-espresso">100% Pillarless</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Attached Rooms</span>
+                                <span class="font-bold text-espresso">2 Private Bridal Suites</span>
+                            </div>
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="selectVenueForInquiry('Pam Royal AC Banquet')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                                <span>Inquire About AC Banquet</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
                     </div>
-                    <button class="bg-[#121212] text-white py-5 font-bold text-[10px] uppercase tracking-[3px] hover:bg-[#C5A059] transition-all">Check Availability</button>
+                </div>
+
+                <!-- Venue 3: Combined Buyout -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Full Pam Estate Buyout" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Full+PAM+Estate'">
+                    </div>
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand bg-brand-tint px-3.5 py-1.5 rounded-full">
+                            Complete Exclusive Estate
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            Full Pam Estate (Lawn + AC Banquet)
+                        </h3>
+                        <p class="text-muted text-base leading-relaxed">
+                            Reserve the entire property exclusively for your family. Host daytime ceremonies inside the cool AC Banquet Hall while welcoming evening reception guests across the illuminated Party Lawn.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-200 text-sm">
+                            <div>
+                                <span class="block text-xs text-muted">Combined Capacity</span>
+                                <span class="font-bold text-espresso">Up to 3,200+ Guests</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Guest Suites</span>
+                                <span class="font-bold text-espresso">All 6 Luxury Rooms</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-muted">Privacy</span>
+                                <span class="font-bold text-espresso">100% Single-Event</span>
+                            </div>
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="selectVenueForInquiry('Full Pam Estate (Lawn + AC Banquet)')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                                <span>Inquire About Full Estate</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CAPACITY FINDER (CLEAN TWO-COLUMN SPLIT) -->
+    <section id="planner" class="py-20 sm:py-28 px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14">
+            <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Quick Estimator</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                Find the Right Space for Your Guest Count
+            </h2>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Controls -->
+            <div class="lg:col-span-7 space-y-9">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-4">1. Type of Occasion</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="event-type-group">
+                        <button type="button" onclick="setEventType('Grand Wedding', this)" class="event-pill active-pill px-4 py-3 rounded-xl text-xs font-bold border border-brand bg-brand text-white transition">
+                            Wedding
+                        </button>
+                        <button type="button" onclick="setEventType('Sangeet / Garba', this)" class="event-pill px-4 py-3 rounded-xl text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">
+                            Sangeet / Garba
+                        </button>
+                        <button type="button" onclick="setEventType('Engagement / Reception', this)" class="event-pill px-4 py-3 rounded-xl text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">
+                            Reception
+                        </button>
+                        <button type="button" onclick="setEventType('Corporate Gala', this)" class="event-pill px-4 py-3 rounded-xl text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">
+                            Corporate
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-baseline mb-4">
+                        <label for="guest-slider" class="text-xs font-bold uppercase tracking-wider text-muted">2. Expected Guests</label>
+                        <span id="guest-count-label" class="font-serif text-3xl sm:text-4xl font-bold text-brand">650 Guests</span>
+                    </div>
+                    <input type="range" id="guest-slider" min="150" max="3000" step="50" value="650" oninput="updateRecommendation()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-xs text-muted mt-3">
+                        <span>150</span>
+                        <span>800</span>
+                        <span>1,800</span>
+                        <span>3,000+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Recommendation Summary -->
+            <div class="lg:col-span-5 bg-sand rounded-2xl p-8 space-y-5 border border-slate-200/80">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand">Recommended Setup</span>
+                <h3 id="rec-space-title" class="font-serif text-3xl font-bold text-espresso leading-snug">
+                    Pam Royal AC Banquet
+                </h3>
+                <p id="rec-space-desc" class="text-sm text-muted leading-relaxed">
+                    Comfortable indoor climate-controlled seating and buffet flow for 650 guests with zero weather worries.
+                </p>
+                <div class="pt-4 border-t border-slate-300/70 space-y-2 text-xs text-espresso font-medium">
+                    <p><i class="fa-solid fa-car text-brand w-5"></i> <span id="rec-parking">Est. 180+ Valet Parking Slots</span></p>
+                    <p><i class="fa-solid fa-utensils text-brand w-5"></i> <span id="rec-dining">Dedicated Indoor Buffet & Live Counters</span></p>
+                </div>
+                <div class="pt-3">
+                    <button onclick="applyRecommendationToForm()" class="w-full py-3.5 rounded-xl bg-brand text-white font-semibold text-sm hover:bg-brand-dark transition">
+                        Check Availability for This Setup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLEAN FACILITIES & AMENITIES GRID -->
+    <section id="amenities" class="py-20 sm:py-28 px-6 lg:px-10 bg-sand border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-16">
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Hospitality & Comfort</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                    Thoughtfully Equipped for Effortless Events
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">6 Bridal & Family Suites</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Private air-conditioned dressing suites with full-length vanity mirrors, lounge seating, and attached washrooms.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">400+ Car Valet Parking</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Paved, well-lit private parking compound with uniformed valet attendants for smooth guest arrivals.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Covered Dining & Kitchens</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Hygienic commercial kitchen infrastructure with separate prep zones and a sheltered buffet pavilion.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">100% Silent Power Backup</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Dual heavy-duty acoustic generators ensuring uninterrupted air-conditioning, stage sound, and lighting.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Flexible Decor & Catering</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Choose from our curated in-house culinary & floral panels or bring your preferred wedding planners.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-wheelchair"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Elder-Friendly Access</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Step-free ramped entrances, dedicated drop-off porch, and accessible washrooms across both venues.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNCLUTTERED GALLERY SECTION -->
+    <section id="gallery" class="py-20 sm:py-28 px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Visual Showcase</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Moments at Pam</h2>
+            </div>
+
+            <!-- Simple Filter Buttons -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterGallery('all', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold bg-brand text-white transition">All</button>
+                <button onclick="filterGallery('lawn', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">Party Lawn</button>
+                <button onclick="filterGallery('banquet', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">AC Banquet</button>
+                <button onclick="filterGallery('decor', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">Decor & Dining</button>
+            </div>
+        </div>
+
+        <!-- Clean 3-Column Photo Grid with Captions Below Images (No Text Overlays) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+            <figure class="gallery-item space-y-3" data-category="lawn">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Evening Lawn Setup" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Evening+Lawn'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Evening Wedding Reception on the Main Lawn</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="banquet">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="AC Banquet Hall" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=AC+Banquet'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Pillarless Royal AC Banquet Hall</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="decor">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" alt="Floral Mandap" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Floral+Mandap'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Custom Floral Mandap & Stage Architecture</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="decor">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" alt="Banquet Dining" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=Banquet+Dining'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Gourmet Buffet & Covered Dining Pavilion</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="lawn">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Sangeet Night" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Sangeet+Night'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Sangeet & Celebration Lighting</figcaption>
+            </figure>
+
+            <figure class="gallery-item space-y-3" data-category="banquet">
+                <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
+                    <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=80" alt="Corporate Gala" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=Corporate+Gala'">
+                </div>
+                <figcaption class="text-sm font-semibold text-espresso">Seated Round-Table Gala Arrangement</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- LOCATION & DIRECT BOOKING INQUIRY -->
+    <section id="contact" class="py-20 sm:py-28 px-6 lg:px-10 bg-brand-dark text-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+            <!-- Left Contact & Google Maps Details -->
+            <div class="lg:col-span-5 space-y-8">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand-tint/80 mb-3">Visit & Connect</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+                        Schedule a Private Venue Walkthrough
+                    </h2>
+                    <p class="text-slate-300 text-base mt-4 leading-relaxed">
+                        Experience the scale of our lawns and banquet hall in person. Reach out to check auspicious wedding dates or request customized packages.
+                    </p>
+                </div>
+
+                <div class="space-y-5 pt-4 border-t border-white/15 text-sm">
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-location-dot text-brand-tint mt-1"></i>
+                        <div>
+                            <p class="font-bold text-white" id="contact-venue-name">Pam Lawns and Banquet</p>
+                            <p class="text-slate-300 mt-0.5" id="contact-address">Main Highway Road, Event District (Click Edit Venue Info to set exact address)</p>
+                            <a href="https://share.google/nEwgKWbczMQHcLXB4P" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-tint font-semibold mt-2 hover:underline">
+                                <span>Open in Google Maps</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-phone text-brand-tint mt-1"></i>
+                        <div>
+                            <p class="font-bold text-white">Booking Desk</p>
+                            <p class="text-slate-300 mt-0.5" id="contact-phone">+91 98765 43210</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-clock text-brand-tint mt-1"></i>
+                        <div>
+                            <p class="font-bold text-white">Site Visit Hours</p>
+                            <p class="text-slate-300 mt-0.5">Daily: 10:00 AM – 8:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Clean Inquiry Form -->
+            <div class="lg:col-span-7 bg-white text-espresso rounded-3xl p-8 sm:p-10 shadow-xl">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-6">Check Date Availability</h3>
+
+                <form id="inquiry-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Your Name *</label>
+                            <input type="text" id="form-name" required placeholder="Full name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Phone / WhatsApp *</label>
+                            <input type="tel" id="form-phone" required placeholder="+91 98765 00000" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Event Date *</label>
+                            <input type="date" id="form-date" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Expected Guests</label>
+                            <input type="number" id="form-guests" placeholder="e.g. 600" min="50" max="5000" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Event Type</label>
+                            <select id="form-event" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand">
+                                <option value="Grand Wedding">Grand Wedding</option>
+                                <option value="Sangeet / Garba">Sangeet / Garba Night</option>
+                                <option value="Engagement / Reception">Engagement / Reception</option>
+                                <option value="Corporate Gala">Corporate Gala</option>
+                                <option value="Social Celebration">Birthday / Anniversary</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Preferred Venue</label>
+                            <select id="form-space" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand">
+                                <option value="Pam Grand Party Lawn">Pam Grand Party Lawn</option>
+                                <option value="Pam Royal AC Banquet">Pam Royal AC Banquet</option>
+                                <option value="Full Pam Estate (Lawn + AC Banquet)">Full Pam Estate (Lawn + Banquet)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit" class="flex-1 py-4 px-6 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Inquire via WhatsApp</span>
+                        </button>
+                        <button type="button" onclick="saveDirectCallback()" class="py-4 px-6 rounded-xl border border-slate-300 hover:bg-sand text-espresso font-bold text-sm transition">
+                            Request Callback
+                        </button>
+                    </div>
                 </form>
-            </div>
-        </div>
-    </div>
 
-    <!-- Editorial Heritage Section -->
-    <section id="about" class="py-40 md:py-80">
-        <div class="container mx-auto px-10">
-            <div class="grid grid-cols-12 gap-10 items-center">
-                <div class="col-span-12 lg:col-span-6 reveal">
-                    <span class="text-[#C5A059] text-[11px] tracking-[6px] uppercase font-bold mb-8 block">01 / The Heritage</span>
-                    <h2 class="text-7xl md:text-[120px] mb-12 leading-[0.9] split-text">Art. <br>Rest. <br><span class="italic text-[#C5A059]">Soul.</span></h2>
-                    <p class="text-gray-500 text-lg md:text-2xl font-light mb-12 leading-relaxed max-w-md">
-                        Pam Premium is a bespoke gallery of living. 2 minutes from MSU, 5 minutes from the Junction. The center of your universe.
-                    </p>
-                </div>
-                <div class="col-span-12 lg:col-span-6 reveal">
-                    <div class="relative h-[800px] overflow-hidden group">
-                        <img src="https://pampremiumhotel.com/wp-content/uploads/2026/02/DSC02289.JPG-scaled.jpg" class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-110">
-                    </div>
-                </div>
+                <div id="inquiry-feedback" class="hidden mt-5 p-4 rounded-xl bg-brand-tint border border-brand/20 text-brand text-sm font-medium"></div>
             </div>
         </div>
     </section>
 
-    <!-- Horizontal Rhythm Gallery -->
-    <section id="gallery" class="py-40 bg-sand transition-colors duration-1000">
-        <div class="container mx-auto px-10 mb-20 reveal">
-            <span class="text-[#C5A059] text-[11px] tracking-[6px] uppercase font-bold mb-8 block">02 / The Rhythm</span>
-            <h2 class="text-6xl md:text-8xl">Life at Pam.</h2>
-        </div>
-        <div class="horizontal-scroll px-10 pb-20">
-            <div class="gallery-slide hover-target" data-label="Lobby">
-                <img src="https://pampremiumhotel.com/wp-content/uploads/2026/02/DSC02417-1-scaled.jpg" class="w-full h-full object-cover">
+    <!-- SIMPLE FOOTER WITH VECTOR PAM LOGO -->
+    <footer class="bg-white border-t border-slate-200 py-12 px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-muted">
+            <div class="flex items-center gap-4">
+                <svg viewBox="0 0 360 220" class="h-14 w-auto text-brand" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="currentColor">
+                        <path d="M126 124 C115 95, 113 66, 120 42 C126 65, 129 92, 132 120 Z"/>
+                        <path d="M133 115 C129 82, 134 52, 147 28 C148 54, 144 82, 139 112 Z"/>
+                        <path d="M156 86 C182 62, 224 46, 272 52 C226 53, 187 68, 161 90 Z"/>
+                        <path d="M150 88 C154 58, 169 32, 192 14 C180 39, 168 62, 158 88 Z"/>
+                        <path d="M163 82 C176 54, 199 30, 228 16 C208 37, 187 58, 171 82 Z"/>
+                        <path d="M177 75 C198 52, 228 36, 262 28 C234 43, 206 58, 184 76 Z"/>
+                        <path d="M193 67 C219 50, 250 40, 282 38 C254 48, 225 57, 199 69 Z"/>
+                        <path d="M210 61 C238 51, 268 48, 296 52 C268 56, 240 59, 214 64 Z"/>
+                        <path d="M169 84 C194 74, 222 74, 246 82 C221 82, 195 82, 172 88 Z"/>
+                        <path d="M204 66 C234 65, 265 70, 290 79 C263 78, 234 74, 207 70 Z"/>
+                    </g>
+                    <g stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M44 140 L44 108"/>
+                        <path d="M44 82 L82 82 C98 82, 108 91, 108 103 C108 115, 98 122, 82 122 L44 122"/>
+                        <path d="M126 140 L154 88"/>
+                        <path d="M163 88 L194 140"/>
+                        <path d="M226 140 L226 85 L260 118 L294 85 L294 140"/>
+                    </g>
+                    <g fill="currentColor">
+                        <polygon points="40,165 162,163 162,167"/>
+                        <path d="M170 158 L173 163 L178 165 L173 167 L170 172 L167 167 L162 165 L167 163 Z"/>
+                        <polygon points="300,165 178,163 178,167"/>
+                    </g>
+                    <text x="170" y="198" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="25" letter-spacing="3.5">
+                        LAWNS &amp; BANQUET
+                    </text>
+                </svg>
+                <span class="font-serif text-lg font-bold text-espresso" id="footer-brand">Pam Lawns and Banquet</span>
             </div>
-            <div class="gallery-slide hover-target" data-label="Suites">
-                <img src="https://pampremiumhotel.com/wp-content/uploads/2026/02/DSC02334.JPG-scaled.jpg" class="w-full h-full object-cover">
-            </div>
-            <div class="gallery-slide hover-target" data-label="Dining">
-                <img src="https://pampremiumhotel.com/wp-content/uploads/2026/02/DSC02499-1-1-scaled.jpg" class="w-full h-full object-cover">
-            </div>
-            <div class="gallery-slide hover-target" data-label="Banquets">
-                <img src="https://pampremiumhotel.com/wp-content/uploads/2026/02/DSC02570-1-scaled.jpg" class="w-full h-full object-cover">
-            </div>
-        </div>
-    </section>
-
-    <!-- Sanctuary Collection -->
-    <section id="rooms" class="py-40 md:py-80">
-        <div class="container mx-auto px-10">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-32 reveal">
-                <div class="max-w-2xl">
-                    <span class="text-[#C5A059] text-[11px] tracking-[6px] uppercase font-bold mb-6 block">03 / Sanctuary</span>
-                    <h2 class="text-6xl md:text-9xl mb-8">The Suites.</h2>
-                </div>
-                <a href="https://pampremiumhotel.com/rooms/" class="text-[#C5A059] font-bold text-[10px] tracking-[4px] uppercase border-b-2 border-[#C5A059] pb-2 magnetic">Explore All</a>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-16">
-                <!-- Suite Card -->
-                <div class="room-3d reveal hover-target" data-label="Reserve">
-                    <div class="overflow-hidden mb-10 h-[600px] shadow-2xl relative">
-                        <img src="https://pampremiumhotel.com/wp-content/uploads/2026/02/DSC02334.JPG-scaled.jpg" class="w-full h-full object-cover transition-transform duration-1000">
-                        <div class="absolute bottom-6 left-6 text-white z-10">
-                            <h3 class="text-4xl mb-2">Premium Family</h3>
-                            <p class="text-[10px] tracking-[3px] uppercase opacity-70">380 sq ft · King Bed</p>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                    </div>
-                    <div class="flex justify-between items-center px-2">
-                        <span class="text-2xl font-serif text-[#C5A059]">₹3,000 <small class="text-xs text-gray-400">/ night</small></span>
-                        <a href="https://pampremiumhotel.com/product/premium-family/" class="text-[10px] font-bold uppercase tracking-widest border-b border-gray-200 hover:border-[#C5A059] pb-1 transition-all">Book Now</a>
-                    </div>
-                </div>
-                <!-- Repeat for other rooms -->
-                <div class="room-3d reveal delay-100 hover-target" data-label="Reserve">
-                    <div class="overflow-hidden mb-10 h-[600px] shadow-2xl relative">
-                        <img src="https://pampremiumhotel.com/wp-content/uploads/2025/04/DSC02423.webp" class="w-full h-full object-cover">
-                        <div class="absolute bottom-6 left-6 text-white z-10">
-                            <h3 class="text-4xl mb-2">Premium Twin</h3>
-                            <p class="text-[10px] tracking-[3px] uppercase opacity-70">320 sq ft · Twin Beds</p>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                    </div>
-                    <div class="flex justify-between items-center px-2">
-                        <span class="text-2xl font-serif text-[#C5A059]">₹3,000 <small class="text-xs text-gray-400">/ night</small></span>
-                        <a href="https://pampremiumhotel.com/product/premium-twin/" class="text-[10px] font-bold uppercase tracking-widest border-b border-gray-200 hover:border-[#C5A059] pb-1 transition-all">Book Now</a>
-                    </div>
-                </div>
-                <div class="room-3d reveal delay-200 hover-target" data-label="Reserve">
-                    <div class="overflow-hidden mb-10 h-[600px] shadow-2xl relative">
-                        <img src="https://pampremiumhotel.com/wp-content/uploads/2025/04/DSC02426.webp" class="w-full h-full object-cover">
-                        <div class="absolute bottom-6 left-6 text-white z-10">
-                            <h3 class="text-4xl mb-2">Premium Single</h3>
-                            <p class="text-[10px] tracking-[3px] uppercase opacity-70">280 sq ft · Queen Bed</p>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                    </div>
-                    <div class="flex justify-between items-center px-2">
-                        <span class="text-2xl font-serif text-[#C5A059]">₹3,000 <small class="text-xs text-gray-400">/ night</small></span>
-                        <a href="https://pampremiumhotel.com/product/premium-single/" class="text-[10px] font-bold uppercase tracking-widest border-b border-gray-200 hover:border-[#C5A059] pb-1 transition-all">Book Now</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Compass Section -->
-    <section id="contact" class="py-40 md:py-80 bg-black text-white">
-        <div class="container mx-auto px-10">
-            <div class="grid lg:grid-cols-2 gap-32 items-center">
-                <div class="reveal">
-                    <span class="text-[#C5A059] text-[11px] tracking-[6px] uppercase font-bold mb-8 block">04 / Compass</span>
-                    <h2 class="text-7xl md:text-9xl mb-12 leading-none split-text">Find <br>Your <br><span class="italic text-[#C5A059]">Way.</span></h2>
-                    <div class="space-y-16">
-                        <div class="reveal">
-                            <p class="text-[9px] tracking-[4px] uppercase text-[#C5A059] mb-4 font-bold">The Address</p>
-                            <p class="text-3xl font-serif">2-min from MSU · 5-min from Junction</p>
-                        </div>
-                        <div class="reveal">
-                            <p class="text-[9px] tracking-[4px] uppercase text-[#C5A059] mb-4 font-bold">Direct Line</p>
-                            <a href="tel:+916357496707" class="text-5xl font-serif hover:text-[#C5A059] transition-colors">+91 63574 96707</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="reveal h-[700px] shadow-2xl overflow-hidden rounded-sm grayscale hover:grayscale-0 transition-all duration-1000">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.5!2d73.1820!3d22.3003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc5f67bbd4291%3A0x41b8ee7cac8c09f8!2sPam%20Premium%20Hotel!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-black text-white pt-40 pb-16">
-        <div class="container mx-auto px-10">
-            <div class="grid lg:grid-cols-4 gap-20 mb-32">
-                <div class="lg:col-span-2">
-                    <div class="text-5xl font-serif mb-12 tracking-widest">Pam <span class="italic text-[#C5A059]">Premium</span></div>
-                    <p class="text-white/30 max-w-sm leading-relaxed text-xl font-light">
-                        Luxury is an experience, not a place. Welcome to the Standard.
-                    </p>
-                </div>
-                <div>
-                    <h5 class="text-[#C5A059] text-[10px] tracking-[4px] uppercase font-bold mb-12">Navigate</h5>
-                    <ul class="space-y-6 text-white/40 text-[11px] tracking-[3px] uppercase font-bold">
-                        <li><a href="#about" class="hover:text-white transition-colors">Heritage</a></li>
-                        <li><a href="#rooms" class="hover:text-white transition-colors">Sanctuary</a></li>
-                        <li><a href="https://pampremiumhotel.com/faqs/" class="hover:text-white transition-colors">FAQs</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="text-[#C5A059] text-[10px] tracking-[4px] uppercase font-bold mb-12">Social</h5>
-                    <ul class="space-y-6 text-white/40 text-[11px] tracking-[3px] uppercase font-bold">
-                        <li><a href="https://www.instagram.com/pam.premium/" class="hover:text-white transition-colors">Instagram</a></li>
-                        <li><a href="https://www.facebook.com/profile.php?id=61585695811772" class="hover:text-white transition-colors">Facebook</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between text-[10px] tracking-[4px] text-white/20 uppercase font-bold">
-                <p>© 2026 Pam Hotels India. All Rights Reserved.</p>
-                <div class="flex gap-12 mt-8 md:mt-0">
-                    <a href="#" class="hover:text-white transition-colors">Privacy Commitment</a>
-                    <a href="#" class="hover:text-white transition-colors">Legal Terms</a>
-                </div>
-            </div>
+            <p class="text-xs">&copy; <span id="year"></span> Pam Lawns and Banquet. All Rights Reserved.</p>
         </div>
     </footer>
 
+    <!-- OWNER VENUE DETAILS MODAL -->
+    <div id="customizer-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <h3 class="font-serif text-2xl font-bold text-espresso">Edit Venue Details</h3>
+                <button onclick="toggleCustomizer()" class="text-muted hover:text-espresso p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-muted mb-1">Venue Name</label>
+                    <input type="text" id="cust-name" value="Pam Lawns and Banquet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-muted mb-1">Full Address / Landmark</label>
+                    <input type="text" id="cust-address" placeholder="e.g. Ring Road, Near Highway Circle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-muted mb-1">WhatsApp Booking Number</label>
+                    <input type="text" id="cust-whatsapp" value="919876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-muted mb-1">Lawn Capacity</label>
+                        <input type="text" id="cust-lawn" value="2,500+" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-muted mb-1">Banquet Capacity</label>
+                        <input type="text" id="cust-hall" value="800+" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end gap-3">
+                <button onclick="toggleCustomizer()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold">Cancel</button>
+                <button onclick="applyVenueCustomization()" class="px-5 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brand-dark">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // --- Page Curtain ---
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loadingCurtain').classList.add('open');
-            }, 500);
+        let venueConfig = {
+            name: 'Pam Lawns and Banquet',
+            address: 'Main Highway Road, Event District',
+            whatsapp: '919876543210',
+            lawnCap: '2,500+',
+            hallCap: '800+'
+        };
+
+        let selectedEventType = 'Grand Wedding';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 14);
+            document.getElementById('form-date').min = new Date().toISOString().split('T')[0];
+            updateRecommendation();
         });
 
-        // --- Split Text Animation ---
-        function initSplitText() {
-            const elements = document.querySelectorAll('.split-text');
-            elements.forEach(el => {
-                const text = el.innerText;
-                const words = text.split(' ');
-                el.innerHTML = words.map((word, i) => `<span style="transition-delay: ${i * 0.1}s">${word}</span>`).join(' ');
-            });
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
         }
-        initSplitText();
 
-        // --- Smart Cursor ---
-        const cursor = document.getElementById('cursor');
-        const cursorLabel = cursor.querySelector('span');
+        function toggleCustomizer() {
+            document.getElementById('customizer-modal').classList.toggle('hidden');
+        }
 
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
+        function applyVenueCustomization() {
+            const name = document.getElementById('cust-name').value.trim() || 'Pam Lawns and Banquet';
+            const address = document.getElementById('cust-address').value.trim() || 'Main Highway Road, Event District';
+            const rawPhone = document.getElementById('cust-whatsapp').value.replace(/\D/g, '') || '919876543210';
+            const lawnCap = document.getElementById('cust-lawn').value.trim() || '2,500+';
+            const hallCap = document.getElementById('cust-hall').value.trim() || '800+';
 
-        document.querySelectorAll('a, button, select, input, .hover-target, .logo').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.style.width = '70px';
-                cursor.style.height = '70px';
-                cursor.style.background = 'rgba(197, 160, 89, 0.95)';
-                cursor.style.mixBlendMode = 'normal';
-                const label = el.getAttribute('data-label');
-                if (label) {
-                    cursorLabel.textContent = label;
-                    cursorLabel.style.opacity = '1';
-                }
+            venueConfig = { name, address, whatsapp: rawPhone, lawnCap, hallCap };
+
+            document.getElementById('brand-name').textContent = name;
+            document.getElementById('hero-venue-inline').textContent = name;
+            document.getElementById('contact-venue-name').textContent = name;
+            document.getElementById('footer-brand').textContent = name;
+            document.getElementById('contact-address').textContent = address;
+            document.getElementById('contact-phone').textContent = '+' + rawPhone;
+            document.getElementById('stat-lawn-cap').textContent = lawnCap;
+            document.getElementById('stat-hall-cap').textContent = hallCap;
+            document.getElementById('card-lawn-float').textContent = `Up to ${lawnCap} Guests`;
+            document.getElementById('card-hall-float').textContent = `Up to ${hallCap} Guests`;
+
+            toggleCustomizer();
+        }
+
+        function setEventType(type, btn) {
+            selectedEventType = type;
+            document.querySelectorAll('.event-pill').forEach(el => {
+                el.classList.remove('bg-brand', 'text-white', 'border-brand');
+                el.classList.add('border-slate-300', 'text-espresso');
             });
-            el.addEventListener('mouseleave', () => {
-                cursor.style.width = '12px';
-                cursor.style.height = '12px';
-                cursor.style.background = 'var(--gold)';
-                cursor.style.mixBlendMode = 'difference';
-                cursorLabel.style.opacity = '0';
-            });
-        });
+            btn.classList.remove('border-slate-300', 'text-espresso');
+            btn.classList.add('bg-brand', 'text-white', 'border-brand');
+            updateRecommendation();
+        }
 
-        // --- Magnetic Elements ---
-        const magneticElements = document.querySelectorAll('.magnetic');
-        magneticElements.forEach(el => {
-            el.addEventListener('mousemove', (e) => {
-                const rect = el.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-            });
-            el.addEventListener('mouseleave', () => {
-                el.style.transform = `translate(0px, 0px)`;
-            });
-        });
+        function updateRecommendation() {
+            const guests = parseInt(document.getElementById('guest-slider').value, 10);
+            document.getElementById('guest-count-label').textContent = `${guests.toLocaleString()} Guests`;
 
-        // --- 3D Room Cards ---
-        const roomCards = document.querySelectorAll('.room-3d');
-        roomCards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width;
-                const y = (e.clientY - rect.top) / rect.height;
-                const rotateX = (y - 0.5) * 15;
-                const rotateY = (x - 0.5) * -15;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
-            });
-        });
+            const titleEl = document.getElementById('rec-space-title');
+            const descEl = document.getElementById('rec-space-desc');
+            const parkingEl = document.getElementById('rec-parking');
+            const diningEl = document.getElementById('rec-dining');
 
-        // --- Atmosphere Switcher ---
-        const themeSwitcher = document.getElementById('themeSwitcher');
-        const body = document.body;
-        const toggleBall = document.getElementById('toggleBall');
-        const themeLabel = document.getElementById('themeLabel');
+            const carsNeeded = Math.max(50, Math.round(guests * 0.28));
+            parkingEl.textContent = `Est. ${carsNeeded}+ Valet Parking Slots`;
 
-        themeSwitcher.addEventListener('click', () => {
-            body.classList.toggle('theme-night');
-            const isNight = body.classList.contains('theme-night');
-            toggleBall.style.left = isNight ? '20px' : '4px';
-            themeLabel.textContent = isNight ? 'Night Mode' : 'Day Mode';
-        });
-
-        // --- Scroll Interactions ---
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            const scrollPos = window.scrollY;
-            const logo = document.querySelector('.logo');
-            const links = document.querySelectorAll('.nav-link');
-            
-            if (scrollPos > 100) {
-                nav.classList.add('scrolled', 'bg-white', 'h-20');
-                if(!body.classList.contains('theme-night')) {
-                    logo.style.color = 'black';
-                    links.forEach(l => l.style.color = 'black');
-                }
+            if (guests <= 750) {
+                titleEl.textContent = 'Pam Royal AC Banquet';
+                descEl.textContent = `Ideal for a ${selectedEventType.toLowerCase()} of ${guests} guests with full central air-conditioning and pillarless stage visibility.`;
+                diningEl.textContent = 'Indoor Climate-Controlled Buffet Zone';
+            } else if (guests <= 2200) {
+                titleEl.textContent = 'Pam Grand Party Lawn';
+                descEl.textContent = `Expansive open-air lawn layout for ${guests} guests featuring a grand stage and covered dining pavilion.`;
+                diningEl.textContent = 'Dedicated Covered Dining Pavilion';
             } else {
-                nav.classList.remove('scrolled', 'bg-white', 'h-20');
-                logo.style.color = 'white';
-                links.forEach(l => l.style.color = 'white');
+                titleEl.textContent = 'Full Pam Estate (Lawn + Banquet)';
+                descEl.textContent = `Complete property buyout accommodating ${guests}+ guests seamlessly across both indoor and outdoor zones.`;
+                diningEl.textContent = 'Multi-Zone VIP & Grand Buffet Lounges';
+            }
+        }
+
+        function applyRecommendationToForm() {
+            const guests = document.getElementById('guest-slider').value;
+            const recSpace = document.getElementById('rec-space-title').textContent;
+
+            document.getElementById('form-guests').value = guests;
+            document.getElementById('form-event').value = selectedEventType;
+
+            const spaceSelect = document.getElementById('form-space');
+            if (recSpace.includes('AC Banquet')) {
+                spaceSelect.value = 'Pam Royal AC Banquet';
+            } else if (recSpace.includes('Party Lawn')) {
+                spaceSelect.value = 'Pam Grand Party Lawn';
+            } else {
+                spaceSelect.value = 'Full Pam Estate (Lawn + AC Banquet)';
             }
 
-            // Update Story Rail
-            const sections = ['hero', 'about', 'gallery', 'rooms', 'contact'];
-            sections.forEach((id, i) => {
-                const el = document.getElementById(id);
-                if (el) {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top <= 400 && rect.bottom >= 400) {
-                        document.querySelectorAll('.rail-item').forEach(d => d.classList.remove('active'));
-                        document.querySelector(`.rail-item[data-sec="${id}"]`).classList.add('active');
-                    }
-                }
-            });
-        });
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
 
-        // --- Intersection Observer ---
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    // Special logic for split text
-                    if (entry.target.classList.contains('split-text')) {
-                        entry.target.classList.add('visible');
-                    }
+        function selectVenueForInquiry(spaceName) {
+            document.getElementById('form-space').value = spaceName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.gal-btn').forEach(b => {
+                b.classList.remove('bg-brand', 'text-white');
+                b.classList.add('border', 'border-slate-300', 'text-espresso');
+            });
+            btn.classList.remove('border', 'border-slate-300', 'text-espresso');
+            btn.classList.add('bg-brand', 'text-white');
+
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
                 }
             });
-        }, { threshold: 0.15 });
-        document.querySelectorAll('.reveal, .split-text').forEach(el => observer.observe(el));
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('form-name').value.trim();
+            const phone = document.getElementById('form-phone').value.trim();
+            const date = document.getElementById('form-date').value;
+            const guests = document.getElementById('form-guests').value || 'Not specified';
+            const eventType = document.getElementById('form-event').value;
+            const space = document.getElementById('form-space').value;
+
+            const message = `Hello ${venueConfig.name}! I would like to check availability:\n\n` +
+                `*Name:* ${name}\n` +
+                `*Phone:* ${phone}\n` +
+                `*Event:* ${eventType}\n` +
+                `*Date:* ${date}\n` +
+                `*Guests:* ${guests}\n` +
+                `*Preferred Space:* ${space}`;
+
+            const whatsappUrl = `https://wa.me/${venueConfig.whatsapp}?text=${encodeURIComponent(message)}`;
+            const feedback = document.getElementById('inquiry-feedback');
+            feedback.textContent = `Opening WhatsApp to send your inquiry for ${date} to ${venueConfig.name}...`;
+            feedback.classList.remove('hidden');
+
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function saveDirectCallback() {
+            const name = document.getElementById('form-name').value.trim();
+            const phone = document.getElementById('form-phone').value.trim();
+            const feedback = document.getElementById('inquiry-feedback');
+
+            if (!name || !phone) {
+                feedback.textContent = 'Please enter your name and phone number first so our team can call you back.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            feedback.textContent = `Thank you, ${name}! Our event manager at ${venueConfig.name} will call you shortly at ${phone}.`;
+            feedback.classList.remove('hidden');
+        }
     </script>
 </body>
 </html>
