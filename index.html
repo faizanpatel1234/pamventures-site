@@ -128,9 +128,7 @@
 
             <!-- Action Buttons -->
             <div class="flex items-center gap-3">
-                <button onclick="toggleCustomizer()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 text-espresso text-xs font-semibold hover:bg-sand transition">
-                    <i class="fa-solid fa-pen text-brand"></i> Edit Venue Info
-                </button>
+    
                 <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition shadow-sm">
                     Check Dates
                 </a>
@@ -725,7 +723,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-muted mb-1">WhatsApp Booking Number</label>
-                    <input type="text" id="cust-whatsapp" value="919876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    <input type="text" id="cust-whatsapp" value="9099667776" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -750,7 +748,7 @@
         let venueConfig = {
             name: 'Pam Lawns and Banquet',
             address: 'Main Highway Road, Event District',
-            whatsapp: '919876543210',
+            whatsapp: '9099667776',
             lawnCap: '2,500+',
             hallCap: '800+'
         };
@@ -776,7 +774,7 @@
         function applyVenueCustomization() {
             const name = document.getElementById('cust-name').value.trim() || 'Pam Lawns and Banquet';
             const address = document.getElementById('cust-address').value.trim() || 'Main Highway Road, Event District';
-            const rawPhone = document.getElementById('cust-whatsapp').value.replace(/\D/g, '') || '919876543210';
+            const rawPhone = document.getElementById('cust-whatsapp').value.replace(/\D/g, '') || '9099667776';
             const lawnCap = document.getElementById('cust-lawn').value.trim() || '2,500+';
             const hallCap = document.getElementById('cust-hall').value.trim() || '800+';
 
