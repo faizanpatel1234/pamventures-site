@@ -74,31 +74,24 @@
                 <svg viewBox="0 0 360 220" class="h-16 sm:h-20 w-auto text-brand transition-transform duration-300 group-hover:scale-[1.02]" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <!-- Palm Frond Rising Behind the 'A' -->
                     <g fill="currentColor">
-                        <!-- Left Vertical Palm Blades -->
                         <path d="M126 124 C115 95, 113 66, 120 42 C126 65, 129 92, 132 120 Z"/>
                         <path d="M133 115 C129 82, 134 52, 147 28 C148 54, 144 82, 139 112 Z"/>
-                        <!-- Central Curved Arching Stem -->
                         <path d="M156 86 C182 62, 224 46, 272 52 C226 53, 187 68, 161 90 Z"/>
-                        <!-- Upper Sweeping Frond Blades -->
                         <path d="M150 88 C154 58, 169 32, 192 14 C180 39, 168 62, 158 88 Z"/>
                         <path d="M163 82 C176 54, 199 30, 228 16 C208 37, 187 58, 171 82 Z"/>
                         <path d="M177 75 C198 52, 228 36, 262 28 C234 43, 206 58, 184 76 Z"/>
                         <path d="M193 67 C219 50, 250 40, 282 38 C254 48, 225 57, 199 69 Z"/>
                         <path d="M210 61 C238 51, 268 48, 296 52 C268 56, 240 59, 214 64 Z"/>
-                        <!-- Lower Right Drooping Frond Blades -->
                         <path d="M169 84 C194 74, 222 74, 246 82 C221 82, 195 82, 172 88 Z"/>
                         <path d="M204 66 C234 65, 265 70, 290 79 C263 78, 234 74, 207 70 Z"/>
                     </g>
 
                     <!-- Custom Rounded Geometric 'PAM' Wordmark -->
                     <g stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
-                        <!-- Letter P -->
                         <path d="M44 140 L44 108"/>
                         <path d="M44 82 L82 82 C98 82, 108 91, 108 103 C108 115, 98 122, 82 122 L44 122"/>
-                        <!-- Letter A (Apexless / Stylized Peak) -->
                         <path d="M126 140 L154 88"/>
                         <path d="M163 88 L194 140"/>
-                        <!-- Letter M -->
                         <path d="M226 140 L226 85 L260 118 L294 85 L294 140"/>
                     </g>
 
@@ -123,7 +116,7 @@
                 <a href="#planner" class="hover:text-brand transition">Capacity Finder</a>
                 <a href="#amenities" class="hover:text-brand transition">Facilities</a>
                 <a href="#gallery" class="hover:text-brand transition">Gallery</a>
-                <a href="#contact" class="hover:text-brand transition">Location & Booking</a>
+                <a href="#contact" class="hover:text-brand transition">Location &amp; Booking</a>
             </nav>
 
             <!-- Action Buttons -->
@@ -131,7 +124,7 @@
                 <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition shadow-sm">
                     Check Dates
                 </a>
-                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-espresso" aria-label="Menu">
+                <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 text-espresso" aria-label="Menu">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
             </div>
@@ -140,11 +133,11 @@
         <!-- Clean Mobile Menu -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-6 space-y-4">
             <div class="flex flex-col space-y-3 text-base font-medium text-espresso">
-                <a href="#spaces" onclick="toggleMobileMenu()">Venues & Capacities</a>
+                <a href="#spaces" onclick="toggleMobileMenu()">Venues &amp; Capacities</a>
                 <a href="#planner" onclick="toggleMobileMenu()">Guest Capacity Finder</a>
-                <a href="#amenities" onclick="toggleMobileMenu()">Facilities & Amenities</a>
+                <a href="#amenities" onclick="toggleMobileMenu()">Facilities &amp; Amenities</a>
                 <a href="#gallery" onclick="toggleMobileMenu()">Photo Gallery</a>
-                <a href="#contact" onclick="toggleMobileMenu()">Location & Inquiry</a>
+                <a href="#contact" onclick="toggleMobileMenu()">Location &amp; Inquiry</a>
             </div>
         </div>
     </header>
@@ -155,7 +148,7 @@
             <!-- Left Text Column -->
             <div class="lg:col-span-6 space-y-7">
                 <p id="hero-location-tag" class="text-xs font-bold uppercase tracking-[0.25em] text-brand">
-                    Grand Party Plot & Pillarless AC Banquet
+                    Grand Party Plot &amp; Pillarless AC Banquet
                 </p>
 
                 <h1 class="font-serif text-4xl sm:text-6xl font-bold text-espresso leading-[1.08]">
@@ -179,8 +172,8 @@
             <!-- Right Unobstructed Hero Photo -->
             <div class="lg:col-span-6">
                 <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] bg-sand border border-slate-200/60">
-                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85" 
-                         alt="Pam Lawns and Banquet Evening View" 
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85"
+                         alt="Pam Lawns and Banquet Evening View"
                          class="w-full h-full object-cover"
                          onerror="this.src='https://placehold.co/1200x900/1A4352/FFFFFF?text=PAM+Lawns+%26+Banquet'">
                 </div>
@@ -188,7 +181,7 @@
         </div>
 
         <!-- Clean Dedicated Key Figures Strip Below Hero -->
-        <div class="mt-16 pt-12 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="mt-16 pt-12 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-8">
             <div>
                 <p class="font-serif text-3xl sm:text-4xl font-bold text-brand" id="stat-lawn-cap">2,500+</p>
                 <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">Party Lawn Capacity</p>
@@ -201,7 +194,6 @@
                 <p class="font-serif text-3xl sm:text-4xl font-bold text-brand">100+ Cars</p>
                 <p class="text-xs uppercase tracking-wider text-muted font-semibold mt-1">Private Parking</p>
             </div>
-            
         </div>
     </section>
 
@@ -219,8 +211,8 @@
                 <!-- Venue 1: Outdoor Lawn -->
                 <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
-                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80" 
-                             alt="Pam Grand Party Lawn" 
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80"
+                             alt="Pam Party Plot Lawn"
                              class="w-full h-full object-cover"
                              onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=PAM+Party+Lawn'">
                     </div>
@@ -245,11 +237,11 @@
                             </div>
                             <div>
                                 <span class="block text-xs text-muted">Best For</span>
-                                <span class="font-bold text-espresso">Receptions </span>
+                                <span class="font-bold text-espresso">Receptions</span>
                             </div>
                         </div>
                         <div class="pt-2">
-                            <button onclick="selectVenueForInquiry('Pam Grand Party Lawn')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                            <button type="button" onclick="selectVenueForInquiry('Pam Grand Party Lawn')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
                                 <span>Inquire About Party Lawn</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
                             </button>
@@ -260,8 +252,8 @@
                 <!-- Venue 2: Indoor AC Banquet -->
                 <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-5 lg:order-2 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
-                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" 
-                             alt="Pam Royal AC Banquet Hall" 
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80"
+                             alt="Pam Banquet Hall"
                              class="w-full h-full object-cover"
                              onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=PAM+AC+Banquet'">
                     </div>
@@ -284,10 +276,9 @@
                                 <span class="block text-xs text-muted">Architecture</span>
                                 <span class="font-bold text-espresso">100% Pillarless</span>
                             </div>
-                    
                         </div>
                         <div class="pt-2">
-                            <button onclick="selectVenueForInquiry('Pam Royal AC Banquet')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                            <button type="button" onclick="selectVenueForInquiry('Pam Royal AC Banquet')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
                                 <span>Inquire About Banquet</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
                             </button>
@@ -298,8 +289,8 @@
                 <!-- Venue 3: Combined Buyout -->
                 <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] bg-sand">
-                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80" 
-                             alt="Full Pam Estate Buyout" 
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80"
+                             alt="Full Pam Estate Buyout"
                              class="w-full h-full object-cover"
                              onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Full+PAM+Estate'">
                     </div>
@@ -308,7 +299,7 @@
                             Complete Exclusive Estate
                         </span>
                         <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
-                            Full Pam Estate (Lawn +  Banquet)
+                            Full Pam Estate (Lawn + Banquet)
                         </h3>
                         <p class="text-muted text-base leading-relaxed">
                             Reserve the entire property exclusively for your family. Host daytime ceremonies inside the cool AC Banquet Hall while welcoming evening reception guests across the illuminated Party Lawn.
@@ -318,14 +309,13 @@
                                 <span class="block text-xs text-muted">Combined Capacity</span>
                                 <span class="font-bold text-espresso">Up to 3,200+ Guests</span>
                             </div>
-                            
                             <div>
                                 <span class="block text-xs text-muted">Privacy</span>
                                 <span class="font-bold text-espresso">100% Single-Event</span>
                             </div>
                         </div>
                         <div class="pt-2">
-                            <button onclick="selectVenueForInquiry('Full Pam Estate (Lawn + AC Banquet)')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                            <button type="button" onclick="selectVenueForInquiry('Full Pam Estate (Lawn + AC Banquet)')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
                                 <span>Inquire About Full Estate</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
                             </button>
@@ -392,10 +382,10 @@
                 </p>
                 <div class="pt-4 border-t border-slate-300/70 space-y-2 text-xs text-espresso font-medium">
                     <p><i class="fa-solid fa-car text-brand w-5"></i> <span id="rec-parking">Est. 180+ Valet Parking Slots</span></p>
-                    <p><i class="fa-solid fa-utensils text-brand w-5"></i> <span id="rec-dining">Dedicated Indoor Buffet & Live Counters</span></p>
+                    <p><i class="fa-solid fa-utensils text-brand w-5"></i> <span id="rec-dining">Dedicated Indoor Buffet &amp; Live Counters</span></p>
                 </div>
                 <div class="pt-3">
-                    <button onclick="applyRecommendationToForm()" class="w-full py-3.5 rounded-xl bg-brand text-white font-semibold text-sm hover:bg-brand-dark transition">
+                    <button type="button" onclick="applyRecommendationToForm()" class="w-full py-3.5 rounded-xl bg-brand text-white font-semibold text-sm hover:bg-brand-dark transition">
                         Check Availability for This Setup
                     </button>
                 </div>
@@ -407,7 +397,7 @@
     <section id="amenities" class="py-20 sm:py-28 px-6 lg:px-10 bg-sand border-y border-slate-200/80">
         <div class="max-w-7xl mx-auto">
             <div class="max-w-2xl mb-16">
-                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Hospitality & Comfort</p>
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand mb-3">Hospitality &amp; Comfort</p>
                 <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
                     Thoughtfully Equipped for Effortless Events
                 </h2>
@@ -416,15 +406,9 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
                 <div class="space-y-3">
                     <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
-                        <i class="fa-solid fa-bed"></i>
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
                         <i class="fa-solid fa-square-parking"></i>
                     </div>
-                    <h3 class="font-serif text-2xl font-bold text-espresso">400+ Car Valet Parking</h3>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">100+ Car Valet Parking</h3>
                     <p class="text-sm text-muted leading-relaxed">
                         Paved, well-lit private parking compound.
                     </p>
@@ -434,7 +418,7 @@
                     <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
                         <i class="fa-solid fa-utensils"></i>
                     </div>
-                    <h3 class="font-serif text-2xl font-bold text-espresso">Covered Dining & Kitchens</h3>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Covered Dining &amp; Kitchens</h3>
                     <p class="text-sm text-muted leading-relaxed">
                         Hygienic commercial kitchen infrastructure with separate prep zones and a sheltered buffet pavilion.
                     </p>
@@ -454,9 +438,9 @@
                     <div class="w-11 h-11 rounded-xl bg-brand-tint text-brand flex items-center justify-center text-lg">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                     </div>
-                    <h3 class="font-serif text-2xl font-bold text-espresso">Flexible Decor & Catering</h3>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Flexible Decor &amp; Catering</h3>
                     <p class="text-sm text-muted leading-relaxed">
-                        Choose from our curated in-house culinary & floral panels or bring your preferred wedding planners.
+                        Choose from our curated in-house culinary &amp; floral panels or bring your preferred wedding planners.
                     </p>
                 </div>
 
@@ -483,10 +467,10 @@
 
             <!-- Simple Filter Buttons -->
             <div class="flex flex-wrap gap-2">
-                <button onclick="filterGallery('all', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold bg-brand text-white transition">All</button>
-                <button onclick="filterGallery('lawn', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">Party Lawn</button>
-                <button onclick="filterGallery('banquet', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">AC Banquet</button>
-                <button onclick="filterGallery('decor', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">Decor & Dining</button>
+                <button type="button" onclick="filterGallery('all', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold bg-brand text-white transition">All</button>
+                <button type="button" onclick="filterGallery('lawn', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">Party Lawn</button>
+                <button type="button" onclick="filterGallery('banquet', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">AC Banquet</button>
+                <button type="button" onclick="filterGallery('decor', this)" class="gal-btn px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-espresso hover:border-brand transition">Decor &amp; Dining</button>
             </div>
         </div>
 
@@ -510,21 +494,21 @@
                 <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
                     <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" alt="Floral Mandap" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Floral+Mandap'">
                 </div>
-                <figcaption class="text-sm font-semibold text-espresso">Custom Floral Mandap & Stage Architecture</figcaption>
+                <figcaption class="text-sm font-semibold text-espresso">Custom Floral Mandap &amp; Stage Architecture</figcaption>
             </figure>
 
             <figure class="gallery-item space-y-3" data-category="decor">
                 <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
                     <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" alt="Banquet Dining" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/112D38/FFFFFF?text=Banquet+Dining'">
                 </div>
-                <figcaption class="text-sm font-semibold text-espresso">Gourmet Buffet & Covered Dining Pavilion</figcaption>
+                <figcaption class="text-sm font-semibold text-espresso">Gourmet Buffet &amp; Covered Dining Pavilion</figcaption>
             </figure>
 
             <figure class="gallery-item space-y-3" data-category="lawn">
                 <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-slate-200/60">
                     <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Sangeet Night" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/1A4352/FFFFFF?text=Sangeet+Night'">
                 </div>
-                <figcaption class="text-sm font-semibold text-espresso">Sangeet & Celebration Lighting</figcaption>
+                <figcaption class="text-sm font-semibold text-espresso">Sangeet &amp; Celebration Lighting</figcaption>
             </figure>
 
             <figure class="gallery-item space-y-3" data-category="banquet">
@@ -542,7 +526,7 @@
             <!-- Left Contact & Google Maps Details -->
             <div class="lg:col-span-5 space-y-8">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand-tint/80 mb-3">Visit & Connect</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand-tint/80 mb-3">Visit &amp; Connect</p>
                     <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
                         Schedule a Private Venue Walkthrough
                     </h2>
@@ -690,7 +674,7 @@
         <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-5">
             <div class="flex items-center justify-between border-b border-slate-200 pb-4">
                 <h3 class="font-serif text-2xl font-bold text-espresso">Edit Venue Details</h3>
-                <button onclick="toggleCustomizer()" class="text-muted hover:text-espresso p-1">
+                <button type="button" onclick="toggleCustomizer()" class="text-muted hover:text-espresso p-1" aria-label="Close">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -702,11 +686,11 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-muted mb-1">Full Address / Landmark</label>
-                    <input type="text" id="cust-address" placeholder="e.g. Ring Road, Near Highway Circle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    <input type="text" id="cust-address" value="63VV+6JM, Padra, Gujarat 391440" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-muted mb-1">WhatsApp Booking Number</label>
-                    <input type="text" id="cust-whatsapp" value="919876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    <input type="text" id="cust-whatsapp" value="919099667776" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -715,14 +699,14 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-muted mb-1">Banquet Capacity</label>
-                        <input type="text" id="cust-hall" value="800+" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                        <input type="text" id="cust-hall" value="300+" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
                     </div>
                 </div>
             </div>
 
             <div class="pt-2 flex justify-end gap-3">
-                <button onclick="toggleCustomizer()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold">Cancel</button>
-                <button onclick="applyVenueCustomization()" class="px-5 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brand-dark">Save Changes</button>
+                <button type="button" onclick="toggleCustomizer()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold">Cancel</button>
+                <button type="button" onclick="applyVenueCustomization()" class="px-5 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brand-dark">Save Changes</button>
             </div>
         </div>
     </div>
@@ -733,15 +717,13 @@
             address: '63VV+6JM, Padra, Gujarat 391440',
             whatsapp: '919099667776',
             lawnCap: '2,500+',
-            hallCap: '800+'
+            hallCap: '300+'
         };
 
         let selectedEventType = 'Grand Wedding';
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('year').textContent = new Date().getFullYear();
-            const tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 14);
             document.getElementById('form-date').min = new Date().toISOString().split('T')[0];
             updateRecommendation();
         });
@@ -759,7 +741,7 @@
             const address = document.getElementById('cust-address').value.trim() || '63VV+6JM, Padra, Gujarat 391440';
             const rawPhone = document.getElementById('cust-whatsapp').value.replace(/\D/g, '') || '919099667776';
             const lawnCap = document.getElementById('cust-lawn').value.trim() || '2,500+';
-            const hallCap = document.getElementById('cust-hall').value.trim() || '800+';
+            const hallCap = document.getElementById('cust-hall').value.trim() || '300+';
 
             venueConfig = { name, address, whatsapp: rawPhone, lawnCap, hallCap };
 
